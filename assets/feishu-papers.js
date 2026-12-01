@@ -12,7 +12,8 @@ export const feishuPapers = [
       "Agent Compact",
       "Compaction Validation",
       "Asynchronous Compaction",
-      "Training-free"
+      "Training-free",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -41,7 +42,8 @@ export const feishuPapers = [
       "Agent Compact",
       "Context Eviction",
       "Training-free",
-      "CWL"
+      "CWL",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -67,7 +69,8 @@ export const feishuPapers = [
     "tags": [
       "P2",
       "Theory",
-      "Context Compression"
+      "Context Compression",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -92,7 +95,8 @@ export const feishuPapers = [
       "P0",
       "Agent Compact",
       "Single-Action Compaction",
-      "SAC"
+      "SAC",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -130,7 +134,8 @@ export const feishuPapers = [
       "P1",
       "Agent Compact",
       "Active Context Management",
-      "Training-free"
+      "Training-free",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -154,10 +159,11 @@ export const feishuPapers = [
     "tags": [
       "P0",
       "Agent Memory",
-      "SFT",
-      "RL",
+      "sft",
+      "rl",
       "Indexed Memory",
-      "MemexRL"
+      "MemexRL",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -185,8 +191,9 @@ export const feishuPapers = [
     "tags": [
       "P1",
       "Agent Compact",
-      "SFT",
-      "Context Management"
+      "sft",
+      "Context Management",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -215,9 +222,10 @@ export const feishuPapers = [
     "tags": [
       "P0",
       "Agent Compact",
-      "SFT",
-      "RL",
-      "Context Management"
+      "sft",
+      "rl",
+      "Context Management",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -247,9 +255,10 @@ export const feishuPapers = [
     "tags": [
       "P0",
       "Agent Compact",
-      "RL",
+      "rl",
       "Training Replay",
-      "MemoryWalker"
+      "MemoryWalker",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -278,9 +287,10 @@ export const feishuPapers = [
     "tags": [
       "P0",
       "Agent Compact",
-      "RL",
+      "rl",
       "Context Management",
-      "CLM"
+      "CLM",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -318,7 +328,8 @@ export const feishuPapers = [
       "P0",
       "Benchmark",
       "Evaluation",
-      "Goal-Adaptive Compression"
+      "Goal-Adaptive Compression",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -352,7 +363,8 @@ export const feishuPapers = [
       "P0",
       "Benchmark",
       "Evaluation",
-      "Evidence Preservation"
+      "Evidence Preservation",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -382,7 +394,8 @@ export const feishuPapers = [
       "P1",
       "Benchmark",
       "Evaluation",
-      "Dialogue Compression"
+      "Dialogue Compression",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -409,7 +422,8 @@ export const feishuPapers = [
       "P0",
       "Benchmark",
       "Evaluation",
-      "Future Queries"
+      "Future Queries",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -440,7 +454,9 @@ export const feishuPapers = [
       "P2",
       "Prompt Compression",
       "Latent Memory",
-      "ICAE"
+      "ICAE",
+      "sft",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -470,9 +486,10 @@ export const feishuPapers = [
     "tags": [
       "P1",
       "Agent Memory",
-      "RL",
+      "rl",
       "Memory Management",
-      "AgeMem"
+      "AgeMem",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -504,8 +521,9 @@ export const feishuPapers = [
       "P1",
       "Agent Memory",
       "Proactive Memory",
-      "SFT",
-      "RL"
+      "sft",
+      "rl",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -537,7 +555,8 @@ export const feishuPapers = [
       "P2",
       "Agent Memory",
       "Reflection",
-      "Verbal Reinforcement Learning"
+      "Verbal Reinforcement Learning",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -567,7 +586,8 @@ export const feishuPapers = [
       "P2",
       "Agent Memory",
       "Reflection",
-      "Generative Agents"
+      "Generative Agents",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -597,7 +617,8 @@ export const feishuPapers = [
       "P1",
       "Benchmark",
       "Evaluation",
-      "Long-Term Memory"
+      "Long-Term Memory",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -627,7 +648,8 @@ export const feishuPapers = [
       "P1",
       "Context Management",
       "Recursive Inference",
-      "RLM"
+      "RLM",
+      "summary"
     ],
     "status": "queued",
     "notes": "",

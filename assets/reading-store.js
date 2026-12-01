@@ -1,11 +1,13 @@
-import { summaryPapers } from './summary-papers.js';
-import { feishuPapers } from './feishu-papers.js';
+import { summaryPapers } from './summary-papers.js?v=20261202-tags';
+import { feishuPapers } from './feishu-papers.js?v=20261202-tags';
 
 export const STORAGE_KEY = 'xing-paper-library';
 export const SUMMARY_IMPORT_KEY = `${STORAGE_KEY}:summary-20261201`;
 export const SUMMARY_BACKUP_KEY = `${SUMMARY_IMPORT_KEY}:backup`;
 export const FEISHU_IMPORT_KEY = `${STORAGE_KEY}:feishu-20261201`;
 export const FEISHU_BACKUP_KEY = `${FEISHU_IMPORT_KEY}:backup`;
+export const TAG_MIGRATION_KEY = `${STORAGE_KEY}:tags-20261202`;
+export const TAG_BACKUP_KEY = `${TAG_MIGRATION_KEY}:backup`;
 
 export const categories = [
   { id: 'frontier', label: '前沿模型' },
@@ -50,12 +52,23 @@ export const tagKey = tag => String(tag).trim().toLocaleLowerCase();
 export function normalizeTags(value) {
   const tags = Array.isArray(value) ? value : String(value || '').split(/[,，;；\n]/);
   const seen = new Set();
-  return tags.map(tag => String(tag).trim()).filter(tag => {
+  return tags.map(tag => {
+    const text = String(tag).trim();
+    const key = tagKey(text);
+    return ['sft', 'rl', 'summary'].includes(key) ? key : text;
+  }).filter(tag => {
     const key = tagKey(tag);
     if (!key || seen.has(key)) return false;
     seen.add(key);
     return true;
   });
+}
+
+function paperTags(paper) {
+  return normalizeTags([
+    ...normalizeTags(paper.tags),
+    ...(paper.category === 'summary' ? ['summary'] : []),
+  ]);
 }
 
 function inferCategory(paper) {
@@ -78,14 +91,15 @@ export function normalizePapers(papers) {
     let id = base;
     while (used.has(id)) id += `-${index + 1}`;
     used.add(id);
+    const category = categories.some(item => item.id === paper.category) ? paper.category : inferCategory(paper);
     return {
       ...paper, id,
       title: String(paper.title || '未命名文章'),
       meta: String(paper.meta || ''), url: String(paper.url || ''),
       sourceName: String(paper.sourceName || ''),
-      category: categories.some(item => item.id === paper.category) ? paper.category : inferCategory(paper),
+      category,
       status: statuses.some(item => item.id === paper.status) ? paper.status : 'queued',
-      tags: normalizeTags(paper.tags), summary: String(paper.summary || ''),
+      tags: paperTags({ ...paper, category }), summary: String(paper.summary || ''),
       notes: String(paper.notes || ''),
     };
   });
@@ -153,8 +167,31 @@ export function importFeishuPapers(storage) {
   importPaperCollection(storage, feishuPapers, FEISHU_IMPORT_KEY, FEISHU_BACKUP_KEY);
 }
 
+export function migratePaperTags(storage) {
+  if (storage.getItem(TAG_MIGRATION_KEY) === 'complete') return;
+  const raw = storage.getItem(STORAGE_KEY);
+  const existing = raw === null ? defaultPapers : JSON.parse(raw);
+  normalizePapers(existing);
+  const requiredTags = new Map();
+  for (const paper of [...summaryPapers, ...feishuPapers]) {
+    const tags = paper.tags.filter(tag => ['sft', 'rl', 'summary'].includes(tag));
+    for (const key of paperKeys(paper)) requiredTags.set(key, tags);
+  }
+  const updated = existing.map(paper => ({
+    ...paper,
+    // Match paper identity, never seed IDs: users can rename or move an entry.
+    tags: paperTags({ ...paper, tags: [
+      ...normalizeTags(paper.tags),
+      ...paperKeys(paper).flatMap(key => requiredTags.get(key) || []),
+    ] }),
+  }));
+  if (raw !== null && storage.getItem(TAG_BACKUP_KEY) === null) storage.setItem(TAG_BACKUP_KEY, raw);
+  savePapers(storage, updated);
+  storage.setItem(TAG_MIGRATION_KEY, 'complete');
+}
+
 export function savePapers(storage, papers) {
-  storage.setItem(STORAGE_KEY, JSON.stringify(papers));
+  storage.setItem(STORAGE_KEY, JSON.stringify(papers.map(paper => ({ ...paper, tags: paperTags(paper) }))));
 }
 
 export function filterPapers(papers, { category = 'all', status = 'all', query = '', tags = [] } = {}) {

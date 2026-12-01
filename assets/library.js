@@ -1,7 +1,8 @@
 import {
   STORAGE_KEY, categories, statuses, defaultPapers, categoryLabel, statusLabel, tagKey,
-  normalizeTags, normalizePapers, loadPapers, savePapers, filterPapers, collectTags, sourceInfo, importSummaryPapers, importFeishuPapers,
-} from './reading-store.js?v=20261201-feishu';
+  normalizeTags, normalizePapers, loadPapers, savePapers, filterPapers, collectTags, sourceInfo,
+  importSummaryPapers, importFeishuPapers, migratePaperTags,
+} from './reading-store.js?v=20261202-tags';
 import { escapeHtml as esc, renderNotes } from './reading-markdown.js?v=20261125-markdown';
 
 const $ = selector => document.querySelector(selector);
@@ -18,6 +19,7 @@ function message(text) {
 try {
   importSummaryPapers(localStorage);
   importFeishuPapers(localStorage);
+  migratePaperTags(localStorage);
   papers = loadPapers(localStorage);
 } catch {
   papers = normalizePapers(defaultPapers);
@@ -35,6 +37,7 @@ function updatePaper(id, changes) {
   } else {
     updated = [{ ...changes, id: crypto.randomUUID() }, ...latest];
   }
+  updated = normalizePapers(updated);
   try { savePapers(localStorage, updated); }
   catch { throw new Error('未能保存，请检查浏览器是否允许储存数据。你填写的内容仍保留在这里。'); }
   papers = updated;

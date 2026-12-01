@@ -10,8 +10,9 @@ export const summaryPapers = [
     "tags": [
       "P0",
       "Agent Compact",
-      "SFT",
-      "Midtrain"
+      "sft",
+      "Midtrain",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -46,8 +47,10 @@ export const summaryPapers = [
     "tags": [
       "P0",
       "Agent Compact",
-      "RL",
-      "Continuation"
+      "rl",
+      "Continuation",
+      "sft",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -84,7 +87,8 @@ export const summaryPapers = [
       "P0",
       "Agent Compact",
       "Context Folding",
-      "RL"
+      "rl",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -111,7 +115,9 @@ export const summaryPapers = [
     "tags": [
       "P0",
       "Agent Compact",
-      "Distillation"
+      "Distillation",
+      "sft",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -139,9 +145,10 @@ export const summaryPapers = [
     "tags": [
       "P0",
       "Agent Compact",
-      "RL",
+      "rl",
       "Continuation",
-      "SUPO"
+      "SUPO",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -168,10 +175,11 @@ export const summaryPapers = [
     "tags": [
       "P0",
       "Agent Compact",
-      "SFT",
+      "sft",
       "Midtrain",
       "Coding Agent",
-      "CAT"
+      "CAT",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -198,8 +206,9 @@ export const summaryPapers = [
     "tags": [
       "P0",
       "Agent Compact",
-      "RL",
-      "Coding Agent"
+      "rl",
+      "Coding Agent",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -224,8 +233,9 @@ export const summaryPapers = [
     "tags": [
       "P0",
       "Agent Compact",
-      "RL",
-      "Behavior Consistency"
+      "rl",
+      "Behavior Consistency",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -248,9 +258,10 @@ export const summaryPapers = [
     "tags": [
       "P0",
       "Agent Compact",
-      "SFT",
-      "RL",
-      "Coding Agent"
+      "sft",
+      "rl",
+      "Coding Agent",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -276,7 +287,8 @@ export const summaryPapers = [
       "P1",
       "Agent Compact",
       "Training-free",
-      "SelfCompact"
+      "SelfCompact",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -304,8 +316,9 @@ export const summaryPapers = [
     "tags": [
       "P1",
       "Agent Compact",
-      "SFT",
-      "Agent Memory"
+      "sft",
+      "Agent Memory",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -331,9 +344,11 @@ export const summaryPapers = [
     "tags": [
       "P1",
       "Agent Compact",
-      "RL",
+      "rl",
       "Context Manager",
-      "AdaCoM"
+      "AdaCoM",
+      "sft",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -362,8 +377,9 @@ export const summaryPapers = [
     "tags": [
       "P0",
       "Agent Memory",
-      "RL",
-      "Recursive Summary"
+      "rl",
+      "Recursive Summary",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -392,8 +408,9 @@ export const summaryPapers = [
     "tags": [
       "P0",
       "Agent Memory",
-      "RL",
-      "Recursive Summary"
+      "rl",
+      "Recursive Summary",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -424,7 +441,8 @@ export const summaryPapers = [
     "tags": [
       "P1",
       "Agent Memory",
-      "Hierarchical Memory"
+      "Hierarchical Memory",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -450,7 +468,8 @@ export const summaryPapers = [
     "tags": [
       "P1",
       "Agent Memory",
-      "Memory Architecture"
+      "Memory Architecture",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -477,9 +496,10 @@ export const summaryPapers = [
     "tags": [
       "P0",
       "Agent Memory",
-      "SFT",
-      "RL",
-      "Coding Agent"
+      "sft",
+      "rl",
+      "Coding Agent",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -507,7 +527,8 @@ export const summaryPapers = [
     "tags": [
       "P1",
       "Agent Memory",
-      "Context Manager"
+      "Context Manager",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -534,7 +555,9 @@ export const summaryPapers = [
       "P0",
       "Agent Memory",
       "Context Folding",
-      "RL"
+      "rl",
+      "sft",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -558,8 +581,10 @@ export const summaryPapers = [
     "tags": [
       "P1",
       "Agent Memory",
-      "RL",
-      "Adaptive Compression"
+      "rl",
+      "Adaptive Compression",
+      "sft",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -586,7 +611,8 @@ export const summaryPapers = [
     "tags": [
       "P1",
       "Agent Memory",
-      "Compression Timing"
+      "Compression Timing",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -615,7 +641,8 @@ export const summaryPapers = [
     "tags": [
       "P1",
       "Agent Memory",
-      "Context Selection"
+      "Context Selection",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -647,7 +674,8 @@ export const summaryPapers = [
       "P0",
       "Trajectory Compression",
       "Observation Masking",
-      "Baseline"
+      "Baseline",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -674,7 +702,8 @@ export const summaryPapers = [
       "Trajectory Compression",
       "Training-free",
       "Coding Agent",
-      "AgentDiet"
+      "AgentDiet",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -699,7 +728,9 @@ export const summaryPapers = [
       "P1",
       "Trajectory Compression",
       "Context Pruning",
-      "Coding Agent"
+      "Coding Agent",
+      "sft",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -730,7 +761,8 @@ export const summaryPapers = [
       "P1",
       "Trajectory Compression",
       "Training-free",
-      "Coding Agent"
+      "Coding Agent",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -756,7 +788,8 @@ export const summaryPapers = [
       "Trajectory Compression",
       "Faithfulness",
       "Training-free",
-      "SJC"
+      "SJC",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -780,7 +813,8 @@ export const summaryPapers = [
       "Trajectory Compression",
       "Evaluation",
       "Reliability",
-      "TRACE"
+      "TRACE",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -805,7 +839,9 @@ export const summaryPapers = [
     "tags": [
       "P2",
       "Prompt Compression",
-      "Token Pruning"
+      "Token Pruning",
+      "sft",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -830,7 +866,8 @@ export const summaryPapers = [
     "tags": [
       "P2",
       "Prompt Compression",
-      "Long Context"
+      "Long Context",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -858,7 +895,9 @@ export const summaryPapers = [
       "P1",
       "Prompt Compression",
       "Distillation",
-      "Faithfulness"
+      "Faithfulness",
+      "sft",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -892,7 +931,9 @@ export const summaryPapers = [
       "P1",
       "Prompt Compression",
       "RAG",
-      "Task-aware Compression"
+      "Task-aware Compression",
+      "sft",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -916,7 +957,8 @@ export const summaryPapers = [
       "P1",
       "Prompt Compression",
       "Agent Memory",
-      "RL"
+      "rl",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -949,7 +991,10 @@ export const summaryPapers = [
     "tags": [
       "P2",
       "基础 Summary",
-      "RLHF"
+      "RLHF",
+      "sft",
+      "rl",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -979,7 +1024,10 @@ export const summaryPapers = [
       "P1",
       "基础 Summary",
       "Recursive Summary",
-      "RLHF"
+      "RLHF",
+      "sft",
+      "rl",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -1006,7 +1054,9 @@ export const summaryPapers = [
     "tags": [
       "P2",
       "基础 Summary",
-      "Hierarchical Summary"
+      "Hierarchical Summary",
+      "sft",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -1035,7 +1085,8 @@ export const summaryPapers = [
     "tags": [
       "P2",
       "基础 Summary",
-      "Dataset"
+      "Dataset",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -1061,7 +1112,8 @@ export const summaryPapers = [
       "P1",
       "基础 Summary",
       "Recursive Summary",
-      "Dialogue Memory"
+      "Dialogue Memory",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -1088,7 +1140,8 @@ export const summaryPapers = [
       "P0",
       "Benchmark",
       "Evaluation",
-      "Continuation"
+      "Continuation",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -1120,7 +1173,8 @@ export const summaryPapers = [
       "P1",
       "Benchmark",
       "Evaluation",
-      "Coding Agent"
+      "Coding Agent",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -1149,7 +1203,8 @@ export const summaryPapers = [
       "P1",
       "Benchmark",
       "Evaluation",
-      "Coding Agent"
+      "Coding Agent",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -1174,7 +1229,8 @@ export const summaryPapers = [
     "tags": [
       "P1",
       "Survey",
-      "Context Compression"
+      "Context Compression",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -1205,7 +1261,8 @@ export const summaryPapers = [
     "tags": [
       "P2",
       "Theory",
-      "Rate-Distortion"
+      "Rate-Distortion",
+      "summary"
     ],
     "status": "queued",
     "notes": "",
@@ -1227,7 +1284,8 @@ export const summaryPapers = [
     "tags": [
       "P2",
       "Survey",
-      "Agent Memory"
+      "Agent Memory",
+      "summary"
     ],
     "status": "queued",
     "notes": "",

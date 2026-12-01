@@ -33,6 +33,8 @@ Summary 分类收录 65 篇 Agent Summary、Context Compaction / Folding、Agent
 
 飞书补充使用独立迁移标记 `xing-paper-library:feishu-20261201` 和备份 `xing-paper-library:feishu-20261201:backup`，已导入原合集的浏览器也会收到新增论文。按标题、别名或 arXiv 编号去重，不覆盖旧笔记，也不恢复此前删除的条目。
 
+Summary 文章统一有 `summary` 标签；训练方法用小写 `sft`、`rl`，可同时筛选。2026-12-02 的标签迁移也会更新已经导入的浏览器数据，原始记录独立备份。方法依据和迁移说明见 [论文标签](docs/paper-tags.md)。
+
 Markdown 使用随网站发布的 Marked 解析器，预览和保存后的展示使用同一套渲染；不依赖外部 CDN。原始 HTML 会作为文字显示。
 
 ## “行”字标识
