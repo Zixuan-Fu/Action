@@ -1,10 +1,15 @@
+import { summaryPapers } from './summary-papers.js';
+
 export const STORAGE_KEY = 'xing-paper-library';
+export const SUMMARY_IMPORT_KEY = `${STORAGE_KEY}:summary-20261201`;
+export const SUMMARY_BACKUP_KEY = `${SUMMARY_IMPORT_KEY}:backup`;
 
 export const categories = [
   { id: 'frontier', label: '前沿模型' },
   { id: 'rl', label: 'RL' },
   { id: 'infra', label: 'infra' },
   { id: 'rsi', label: 'RSI' },
+  { id: 'summary', label: 'Summary' },
 ];
 
 export const statuses = [
@@ -86,6 +91,45 @@ export function normalizePapers(papers) {
 export function loadPapers(storage) {
   const raw = storage.getItem(STORAGE_KEY);
   return normalizePapers(raw === null ? defaultPapers : JSON.parse(raw));
+}
+
+function paperKeys(paper) {
+  const title = String(paper.title || '').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+  const source = sourceInfo(paper.url)?.href;
+  const url = source ? new URL(source) : null;
+  if (url) { url.hash = ''; url.search = ''; }
+  const canonical = url ? url.href.replace(/v\d+$/, '').replace(/\/$/, '').replace(/^http:/, 'https:') : '';
+  return [title && `title:${title}`, canonical && `url:${canonical}`].filter(Boolean);
+}
+
+export function mergeSummaryPapers(existing) {
+  // Validate before changing storage, while preserving every existing field verbatim.
+  normalizePapers(existing);
+  const merged = [...existing];
+  const keys = new Set(existing.flatMap(paperKeys));
+  const ids = new Set(existing.map(paper => String(paper.id)));
+  for (const paper of summaryPapers) {
+    const ownKeys = paperKeys(paper);
+    if (ownKeys.some(key => keys.has(key))) continue;
+    let id = paper.id;
+    while (ids.has(id)) id += '-import';
+    merged.push({ ...paper, id, tags: [...paper.tags], authors: [...paper.authors] });
+    ids.add(id);
+    ownKeys.forEach(key => keys.add(key));
+  }
+  return merged;
+}
+
+export function importSummaryPapers(storage) {
+  if (storage.getItem(SUMMARY_IMPORT_KEY) === 'complete') return;
+  const raw = storage.getItem(STORAGE_KEY);
+  const merged = mergeSummaryPapers(raw === null ? defaultPapers : JSON.parse(raw));
+  if (raw !== null && storage.getItem(SUMMARY_BACKUP_KEY) === null) {
+    storage.setItem(SUMMARY_BACKUP_KEY, raw);
+  }
+  // Write the completion marker last so an interrupted import can safely retry.
+  savePapers(storage, merged);
+  storage.setItem(SUMMARY_IMPORT_KEY, 'complete');
 }
 
 export function savePapers(storage, papers) {

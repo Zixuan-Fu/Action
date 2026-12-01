@@ -1,7 +1,7 @@
 import {
   STORAGE_KEY, categories, statuses, defaultPapers, categoryLabel, statusLabel, tagKey,
-  normalizeTags, normalizePapers, loadPapers, savePapers, filterPapers, collectTags, sourceInfo,
-} from './reading-store.js';
+  normalizeTags, normalizePapers, loadPapers, savePapers, filterPapers, collectTags, sourceInfo, importSummaryPapers,
+} from './reading-store.js?v=20261201-summary';
 import { escapeHtml as esc, renderNotes } from './reading-markdown.js?v=20261125-markdown';
 
 const $ = selector => document.querySelector(selector);
@@ -16,6 +16,7 @@ function message(text) {
 }
 
 try {
+  importSummaryPapers(localStorage);
   papers = loadPapers(localStorage);
 } catch {
   papers = normalizePapers(defaultPapers);

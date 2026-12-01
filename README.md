@@ -16,7 +16,7 @@ GitHub 仓库：<https://github.com/Zixuan-Fu/Action>
 
 ## 阅读库
 
-- 内容分为“前沿模型、RL、infra、RSI”，默认可查看全部文章；待读列表汇总所有类别中尚未阅读的内容。
+- 内容分为“前沿模型、RL、infra、RSI、Summary”，默认可查看全部文章；待读列表汇总所有类别中尚未阅读的内容。
 - 在类别内搜索标题、作者、来源、tag 和总结；可以同时选择多个 tag，筛出同时包含这些 tag 的文章。
 - 添加或编辑文章时，可以修改类别、阅读状态、来源、多个 tag 和阅读总结。
 - 点击标题进入 `paper.html?id=文章ID` 查看自己的总结；用 Markdown 编写，可以切换预览。支持标题、加粗、斜体、删除线、嵌套列表、任务列表、引用、表格、链接、图片和代码块。返回列表会保留原来的类别与筛选。
@@ -24,6 +24,12 @@ GitHub 仓库：<https://github.com/Zixuan-Fu/Action>
 - 原来的记录沿用 `xing-paper-library` 存储键，自动补上类别，保留已有摘记和其他字段。初始示例在 `assets/reading-store.js` 中，未代写个人总结。
 
 数据逻辑检查：`npm test`，无需安装依赖。
+
+### Summary 专题
+
+Summary 分类收录 44 篇 Agent Summary、Context Compaction / Folding、Agent Memory、Trajectory / Prompt Compression、摘要基础和评测文献，附研究方向与 P0/P1/P2 阅读优先级 tag。完整来源、日期口径和标题修正见 [核验清单](docs/summary-papers.md)，数据位于 `assets/summary-papers.js`。新增条目默认待读，个人笔记与总结留空。
+
+首次打开论文列表或详情页会自动进行一次性导入。已有论文按标题或规范化来源链接去重，保留原分类、状态、笔记和自定义字段；浏览器中的原始数据会先备份到 `xing-paper-library:summary-20261201:backup`。完成后记录迁移标记，刷新不会重复导入；无效原数据不会被替换。
 
 Markdown 使用随网站发布的 Marked 解析器，预览和保存后的展示使用同一套渲染；不依赖外部 CDN。原始 HTML 会作为文字显示。
 
