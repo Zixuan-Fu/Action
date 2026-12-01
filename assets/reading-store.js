@@ -1,8 +1,11 @@
 import { summaryPapers } from './summary-papers.js';
+import { feishuPapers } from './feishu-papers.js';
 
 export const STORAGE_KEY = 'xing-paper-library';
 export const SUMMARY_IMPORT_KEY = `${STORAGE_KEY}:summary-20261201`;
 export const SUMMARY_BACKUP_KEY = `${SUMMARY_IMPORT_KEY}:backup`;
+export const FEISHU_IMPORT_KEY = `${STORAGE_KEY}:feishu-20261201`;
+export const FEISHU_BACKUP_KEY = `${FEISHU_IMPORT_KEY}:backup`;
 
 export const categories = [
   { id: 'frontier', label: '前沿模型' },
@@ -94,21 +97,23 @@ export function loadPapers(storage) {
 }
 
 function paperKeys(paper) {
-  const title = String(paper.title || '').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+  const titles = [paper.title, ...(Array.isArray(paper.aliases) ? paper.aliases : [])]
+    .map(title => String(title || '').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''))
+    .filter(Boolean);
   const source = sourceInfo(paper.url)?.href;
   const url = source ? new URL(source) : null;
   if (url) { url.hash = ''; url.search = ''; }
   const canonical = url ? url.href.replace(/v\d+$/, '').replace(/\/$/, '').replace(/^http:/, 'https:') : '';
-  return [title && `title:${title}`, canonical && `url:${canonical}`].filter(Boolean);
+  return [...titles.map(title => `title:${title}`), canonical && `url:${canonical}`].filter(Boolean);
 }
 
-export function mergeSummaryPapers(existing) {
+function mergePaperCollection(existing, incoming) {
   // Validate before changing storage, while preserving every existing field verbatim.
   normalizePapers(existing);
   const merged = [...existing];
   const keys = new Set(existing.flatMap(paperKeys));
   const ids = new Set(existing.map(paper => String(paper.id)));
-  for (const paper of summaryPapers) {
+  for (const paper of incoming) {
     const ownKeys = paperKeys(paper);
     if (ownKeys.some(key => keys.has(key))) continue;
     let id = paper.id;
@@ -120,16 +125,32 @@ export function mergeSummaryPapers(existing) {
   return merged;
 }
 
-export function importSummaryPapers(storage) {
-  if (storage.getItem(SUMMARY_IMPORT_KEY) === 'complete') return;
+export function mergeSummaryPapers(existing) {
+  return mergePaperCollection(existing, summaryPapers);
+}
+
+export function mergeFeishuPapers(existing) {
+  return mergePaperCollection(existing, feishuPapers);
+}
+
+function importPaperCollection(storage, incoming, importKey, backupKey) {
+  if (storage.getItem(importKey) === 'complete') return;
   const raw = storage.getItem(STORAGE_KEY);
-  const merged = mergeSummaryPapers(raw === null ? defaultPapers : JSON.parse(raw));
-  if (raw !== null && storage.getItem(SUMMARY_BACKUP_KEY) === null) {
-    storage.setItem(SUMMARY_BACKUP_KEY, raw);
+  const merged = mergePaperCollection(raw === null ? defaultPapers : JSON.parse(raw), incoming);
+  if (raw !== null && storage.getItem(backupKey) === null) {
+    storage.setItem(backupKey, raw);
   }
   // Write the completion marker last so an interrupted import can safely retry.
   savePapers(storage, merged);
-  storage.setItem(SUMMARY_IMPORT_KEY, 'complete');
+  storage.setItem(importKey, 'complete');
+}
+
+export function importSummaryPapers(storage) {
+  importPaperCollection(storage, summaryPapers, SUMMARY_IMPORT_KEY, SUMMARY_BACKUP_KEY);
+}
+
+export function importFeishuPapers(storage) {
+  importPaperCollection(storage, feishuPapers, FEISHU_IMPORT_KEY, FEISHU_BACKUP_KEY);
 }
 
 export function savePapers(storage, papers) {
@@ -144,7 +165,8 @@ export function filterPapers(papers, { category = 'all', status = 'all', query =
     const ownTags = paper.tags.map(tagKey);
     if (!tags.every(tag => ownTags.includes(tagKey(tag)))) return false;
     const text = [paper.title, paper.meta, paper.summary, paper.notes, paper.sourceName,
-      paper.url, categoryLabel(paper.category), ...paper.tags].join(' ').toLocaleLowerCase();
+      paper.url, categoryLabel(paper.category), ...paper.tags,
+      ...(Array.isArray(paper.aliases) ? paper.aliases : [])].join(' ').toLocaleLowerCase();
     return words.every(word => text.includes(word));
   });
 }

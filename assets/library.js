@@ -1,7 +1,7 @@
 import {
   STORAGE_KEY, categories, statuses, defaultPapers, categoryLabel, statusLabel, tagKey,
-  normalizeTags, normalizePapers, loadPapers, savePapers, filterPapers, collectTags, sourceInfo, importSummaryPapers,
-} from './reading-store.js?v=20261201-summary';
+  normalizeTags, normalizePapers, loadPapers, savePapers, filterPapers, collectTags, sourceInfo, importSummaryPapers, importFeishuPapers,
+} from './reading-store.js?v=20261201-feishu';
 import { escapeHtml as esc, renderNotes } from './reading-markdown.js?v=20261125-markdown';
 
 const $ = selector => document.querySelector(selector);
@@ -17,6 +17,7 @@ function message(text) {
 
 try {
   importSummaryPapers(localStorage);
+  importFeishuPapers(localStorage);
   papers = loadPapers(localStorage);
 } catch {
   papers = normalizePapers(defaultPapers);
