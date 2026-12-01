@@ -69,7 +69,7 @@ test('an already imported library receives only tag changes and an exact origina
     assert.deepEqual(fields, oldFields);
   });
   assert.deepEqual(updated[0].tags, ['Mine', 'rl', 'sft', 'summary']);
-  assert.deepEqual(updated[1].tags, ['P0', 'sft', 'rl', 'summary']);
+  assert.deepEqual(new Set(updated[1].tags), new Set(['P0', 'sft', 'rl', 'summary']));
   assert.deepEqual(updated[2].tags, ['custom', 'summary']);
   assert.deepEqual(updated[3].tags, ['mine']);
   assert.equal(storage.getItem(TAG_BACKUP_KEY), raw);

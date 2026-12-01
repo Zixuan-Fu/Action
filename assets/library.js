@@ -1,8 +1,8 @@
 import {
   STORAGE_KEY, categories, statuses, defaultPapers, categoryLabel, statusLabel, tagKey,
   normalizeTags, normalizePapers, loadPapers, savePapers, filterPapers, collectTags, sourceInfo,
-  importSummaryPapers, importFeishuPapers, migratePaperTags,
-} from './reading-store.js?v=20261202-tags';
+  importSummaryPapers, importFeishuPapers, migratePaperTags, simplifyPaperTags,
+} from './reading-store.js?v=20261202-simple-tags';
 import { escapeHtml as esc, renderNotes } from './reading-markdown.js?v=20261125-markdown';
 
 const $ = selector => document.querySelector(selector);
@@ -20,6 +20,7 @@ try {
   importSummaryPapers(localStorage);
   importFeishuPapers(localStorage);
   migratePaperTags(localStorage);
+  simplifyPaperTags(localStorage);
   papers = loadPapers(localStorage);
 } catch {
   papers = normalizePapers(defaultPapers);
@@ -82,6 +83,11 @@ function excerpt(paper) {
     : paper.summary;
 }
 
+function paperMeta(paper) {
+  return [paper.meta, /^P[012]$/.test(paper.priority) ? `优先级 ${paper.priority}` : '']
+    .filter(Boolean).join(' · ');
+}
+
 function renderLibrary() {
   const isQueue = view.category === 'all' && view.status === 'queued';
   const scope = filterPapers(papers, { category: view.category, status: view.status });
@@ -117,7 +123,7 @@ function renderLibrary() {
       <div class="paper-card-body">
         <span class="paper-category">${esc(categoryLabel(paper.category))}</span>
         <h3 class="paper-title"><a href="${esc(detailLink(paper))}">${esc(paper.title)}</a></h3>
-        <p class="paper-meta">${esc(paper.meta)}</p>
+        <p class="paper-meta">${esc(paperMeta(paper))}</p>
         ${excerpt(paper) ? `<p class="paper-summary">${esc(excerpt(paper))}</p>` : ''}
         <div class="paper-tags">${paper.tags.map(tag => `<button class="paper-tag" type="button" data-tag="${esc(tag)}" aria-pressed="${view.tags.some(value => tagKey(value) === tagKey(tag))}">${esc(tag)}</button>`).join('')}</div>
         ${sourceLink(paper)}
@@ -270,7 +276,7 @@ function renderDetail() {
     <header class="paper-detail-header">
       <div class="detail-topline"><a class="paper-category" href="reading-paper.html?category=${paper.category}">${esc(categoryLabel(paper.category))}</a><button type="button" id="editEntry" class="entry-edit" ${readOnly ? 'disabled' : ''}>编辑文章信息</button></div>
       <h1>${esc(paper.title)}</h1>
-      <p class="detail-meta">${esc(paper.meta)}</p>
+      <p class="detail-meta">${esc(paperMeta(paper))}</p>
       <div class="detail-source-row">${sourceLink(paper)}<label class="status-filter">阅读状态<select id="detailStatus" ${readOnly ? 'disabled' : ''}>${statuses.map(item => `<option value="${item.id}" ${paper.status === item.id ? 'selected' : ''}>${item.label}</option>`).join('')}</select></label></div>
       <div class="paper-tags">${paper.tags.map(tag => `<a class="paper-tag" href="reading-paper.html?${new URLSearchParams({ category: paper.category, tag })}">${esc(tag)}</a>`).join('')}</div>
     </header>

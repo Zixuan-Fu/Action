@@ -15,14 +15,14 @@ function storageWith(papers) {
   };
 }
 
-test('new library receives all curated papers with searchable priority and topic tags', () => {
+test('new library receives all curated papers with separate priority and topic tags', () => {
   const storage = storageWith();
   importSummaryPapers(storage);
   const papers = loadPapers(storage);
   assert.ok(categories.some(item => item.id === 'summary'));
   assert.equal(papers.length, defaultPapers.length + summaryPapers.length);
   assert.equal(filterPapers(papers, { category: 'summary', status: 'queued' }).length, 44);
-  const found = filterPapers(papers, { category: 'summary', tags: ['P0', 'SFT'], query: 'AgentFold' });
+  const found = filterPapers(papers, { category: 'summary', tags: ['summary', 'SFT'], query: 'AgentFold P0' });
   assert.equal(found.length, 1);
   for (const paper of summaryPapers) {
     assert.equal(paper.notes, '');
@@ -31,8 +31,8 @@ test('new library receives all curated papers with searchable priority and topic
     assert.match(paper.publishedAt, /^\d{4}(?:-\d{2}(?:-\d{2})?)?$/);
     assert.ok(paper.authors.length);
     assert.equal(new URL(paper.url).protocol, 'https:');
-    assert.ok(paper.tags.some(tag => /^P[012]$/.test(tag)));
-    assert.ok(paper.tags.length >= 2);
+    assert.match(paper.priority, /^P[012]$/);
+    assert.ok(paper.tags.includes('summary'));
   }
   assert.equal(new Set(papers.map(paper => paper.id)).size, papers.length);
   assert.equal(storage.getItem(SUMMARY_IMPORT_KEY), 'complete');

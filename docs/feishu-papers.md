@@ -2,35 +2,35 @@
 
 核验日期：2026-12-01。核对文档第 3410 版中的论文引用，共 36 篇：35 篇有论文链接，另有正文点名的 Recursive Language Models。与原有 44 篇 Summary 文献按规范化标题和 arXiv 编号去重后，跳过 15 篇，新增 21 篇。Summary 合集为 65 篇。
 
-2026-12-02 补全方法标签；下表省略每篇共有的 `summary` 标签，详见 [论文标签](paper-tags.md)。
+2026-12-02 精简为 10 种通用标签；优先级单独保存，下表省略每篇共有的 `summary` 标签，详见 [论文标签](paper-tags.md)。
 
 这里只记录公开论文元数据，不收录内部实验、讨论、评论或运行信息。官方 arXiv 摘要页提供正式标题、作者与首次提交日期；不以版本更新时间替代首发时间。新增条目均为待读，个人总结与笔记留空。优先级和研究方向 tag 为阅读编排建议。
 
 ## 新增 21 篇
 
-| 论文 / 原始来源 | 首次提交 | 优先级 | 研究方向 |
+| 论文 / 原始来源 | 首次提交 | 优先级 | 标签 |
 | --- | --- | --- | --- |
-| [Slipstream: Trajectory-Grounded Compaction Validation for Long-Horizon Agents](https://arxiv.org/abs/2605.08580) | 2026-05-09 | P0 | Agent Compact, Compaction Validation, Asynchronous Compaction, Training-free |
-| [Beyond Compaction: Structured Context Eviction for Long-Horizon Agents](https://arxiv.org/abs/2606.11213) | 2026-05-01 | P1 | Agent Compact, Context Eviction, Training-free, CWL |
-| [Context Compaction Theory](https://arxiv.org/abs/2608.01326) | 2026-08-02 | P2 | Theory, Context Compression |
-| [You don't need long context](https://arxiv.org/abs/2611.05306) | 2026-11-03 | P0 | Agent Compact, Single-Action Compaction, SAC |
-| [Active Context Compression: Autonomous Memory Management in LLM Agents](https://arxiv.org/abs/2601.07190) | 2026-01-12 | P1 | Agent Compact, Active Context Management, Training-free |
-| [Memex(RL): Scaling Long-Horizon LLM Agents via Indexed Experience Memory](https://arxiv.org/abs/2603.04257) | 2026-03-04 | P0 | Agent Memory, sft, rl, Indexed Memory, MemexRL |
-| [LongSeeker: Elastic Context Orchestration for Long-Horizon Search Agents](https://arxiv.org/abs/2605.05191) | 2026-05-06 | P1 | Agent Compact, sft, Context Management |
-| [ContextPilot: Teaching Agents for Proactive Context Management via Fine-grained RL](https://arxiv.org/abs/2608.28476) | 2026-08-28 | P0 | Agent Compact, sft, rl, Context Management |
-| [MemoryWalker: Stop Training Agents on Contexts They Never Saw](https://arxiv.org/abs/2609.00865) | 2026-09-01 | P0 | Agent Compact, rl, Training Replay, MemoryWalker |
-| [Context Language Models](https://arxiv.org/abs/2609.37725) | 2026-09-29 | P0 | Agent Compact, rl, Context Management, CLM |
-| [GACC-Bench: Benchmarking Goal-Adaptive Context Compression Ability across Large Language Models](https://arxiv.org/abs/2610.21893) | 2026-10-15 | P0 | Benchmark, Evaluation, Goal-Adaptive Compression |
-| [KEEP-Bench: Evaluating Evidence Preservation in Context Compression](https://arxiv.org/abs/2610.26827) | 2026-10-19 | P0 | Benchmark, Evaluation, Evidence Preservation |
-| [TPBench: A Turning-Point Benchmark for Dialogue Compression](https://arxiv.org/abs/2610.02736) | 2026-10-02 | P1 | Benchmark, Evaluation, Dialogue Compression |
-| [Evaluating Context Compaction on the Questions That Come Later](https://arxiv.org/abs/2610.27301) | 2026-10-19 | P0 | Benchmark, Evaluation, Future Queries |
-| [In-context Autoencoder for Context Compression in a Large Language Model](https://arxiv.org/abs/2307.06945) | 2023-07-13 | P2 | Prompt Compression, Latent Memory, ICAE, sft |
-| [Agentic Memory: Learning Unified Long-Term and Short-Term Memory Management for Large Language Model Agents](https://arxiv.org/abs/2601.01885) | 2026-01-05 | P1 | Agent Memory, rl, Memory Management, AgeMem |
-| [Remember When It Matters: Proactive Memory Agent for Long-Horizon Agents](https://arxiv.org/abs/2607.08716) | 2026-07-09 | P1 | Agent Memory, Proactive Memory, sft, rl |
-| [Reflexion: Language Agents with Verbal Reinforcement Learning](https://arxiv.org/abs/2303.11366) | 2023-03-20 | P2 | Agent Memory, Reflection, Verbal Reinforcement Learning |
-| [Generative Agents: Interactive Simulacra of Human Behavior](https://arxiv.org/abs/2304.03442) | 2023-04-07 | P2 | Agent Memory, Reflection, Generative Agents |
-| [LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory](https://arxiv.org/abs/2410.10813) | 2024-10-14 | P1 | Benchmark, Evaluation, Long-Term Memory |
-| [Recursive Language Models](https://arxiv.org/abs/2512.24601) | 2025-12-31 | P1 | Context Management, Recursive Inference, RLM |
+| [Slipstream: Trajectory-Grounded Compaction Validation for Long-Horizon Agents](https://arxiv.org/abs/2605.08580) | 2026-05-09 | P0 | training-free |
+| [Beyond Compaction: Structured Context Eviction for Long-Horizon Agents](https://arxiv.org/abs/2606.11213) | 2026-05-01 | P1 | training-free |
+| [Context Compaction Theory](https://arxiv.org/abs/2608.01326) | 2026-08-02 | P2 | theory |
+| [You don't need long context](https://arxiv.org/abs/2611.05306) | 2026-11-03 | P0 | — |
+| [Active Context Compression: Autonomous Memory Management in LLM Agents](https://arxiv.org/abs/2601.07190) | 2026-01-12 | P1 | training-free |
+| [Memex(RL): Scaling Long-Horizon LLM Agents via Indexed Experience Memory](https://arxiv.org/abs/2603.04257) | 2026-03-04 | P0 | sft, rl, memory |
+| [LongSeeker: Elastic Context Orchestration for Long-Horizon Search Agents](https://arxiv.org/abs/2605.05191) | 2026-05-06 | P1 | sft |
+| [ContextPilot: Teaching Agents for Proactive Context Management via Fine-grained RL](https://arxiv.org/abs/2608.28476) | 2026-08-28 | P0 | sft, rl |
+| [MemoryWalker: Stop Training Agents on Contexts They Never Saw](https://arxiv.org/abs/2609.00865) | 2026-09-01 | P0 | rl |
+| [Context Language Models](https://arxiv.org/abs/2609.37725) | 2026-09-29 | P0 | rl |
+| [GACC-Bench: Benchmarking Goal-Adaptive Context Compression Ability across Large Language Models](https://arxiv.org/abs/2610.21893) | 2026-10-15 | P0 | benchmark |
+| [KEEP-Bench: Evaluating Evidence Preservation in Context Compression](https://arxiv.org/abs/2610.26827) | 2026-10-19 | P0 | benchmark |
+| [TPBench: A Turning-Point Benchmark for Dialogue Compression](https://arxiv.org/abs/2610.02736) | 2026-10-02 | P1 | benchmark |
+| [Evaluating Context Compaction on the Questions That Come Later](https://arxiv.org/abs/2610.27301) | 2026-10-19 | P0 | benchmark |
+| [In-context Autoencoder for Context Compression in a Large Language Model](https://arxiv.org/abs/2307.06945) | 2023-07-13 | P2 | sft |
+| [Agentic Memory: Learning Unified Long-Term and Short-Term Memory Management for Large Language Model Agents](https://arxiv.org/abs/2601.01885) | 2026-01-05 | P1 | rl, memory |
+| [Remember When It Matters: Proactive Memory Agent for Long-Horizon Agents](https://arxiv.org/abs/2607.08716) | 2026-07-09 | P1 | sft, rl, memory |
+| [Reflexion: Language Agents with Verbal Reinforcement Learning](https://arxiv.org/abs/2303.11366) | 2023-03-20 | P2 | memory |
+| [Generative Agents: Interactive Simulacra of Human Behavior](https://arxiv.org/abs/2304.03442) | 2023-04-07 | P2 | memory |
+| [LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory](https://arxiv.org/abs/2410.10813) | 2024-10-14 | P1 | benchmark |
+| [Recursive Language Models](https://arxiv.org/abs/2512.24601) | 2025-12-31 | P1 | — |
 
 Recursive Language Models 在文档中仅以名称提及，已补上其正式来源。Beyond Compaction 的摘要页当前标注首次提交为 2026-05-01，沿用原始来源日期。AgeMem、MemexRL、CWL、ICAE、CLM 等简称作为别名保留，支持检索与导入去重。
 

@@ -1,5 +1,5 @@
-import { summaryPapers } from './summary-papers.js?v=20261202-tags';
-import { feishuPapers } from './feishu-papers.js?v=20261202-tags';
+import { summaryPapers } from './summary-papers.js?v=20261202-simple-tags';
+import { feishuPapers } from './feishu-papers.js?v=20261202-simple-tags';
 
 export const STORAGE_KEY = 'xing-paper-library';
 export const SUMMARY_IMPORT_KEY = `${STORAGE_KEY}:summary-20261201`;
@@ -8,6 +8,13 @@ export const FEISHU_IMPORT_KEY = `${STORAGE_KEY}:feishu-20261201`;
 export const FEISHU_BACKUP_KEY = `${FEISHU_IMPORT_KEY}:backup`;
 export const TAG_MIGRATION_KEY = `${STORAGE_KEY}:tags-20261202`;
 export const TAG_BACKUP_KEY = `${TAG_MIGRATION_KEY}:backup`;
+export const SIMPLE_TAG_MIGRATION_KEY = `${STORAGE_KEY}:simple-tags-20261202`;
+export const SIMPLE_TAG_BACKUP_KEY = `${SIMPLE_TAG_MIGRATION_KEY}:backup`;
+
+export const summaryTagVocabulary = [
+  'summary', 'sft', 'rl', 'training-free', 'memory', 'coding',
+  'benchmark', 'survey', 'theory', 'dataset',
+];
 
 export const categories = [
   { id: 'frontier', label: '前沿模型' },
@@ -55,7 +62,7 @@ export function normalizeTags(value) {
   return tags.map(tag => {
     const text = String(tag).trim();
     const key = tagKey(text);
-    return ['sft', 'rl', 'summary'].includes(key) ? key : text;
+    return summaryTagVocabulary.includes(key) ? key : text;
   }).filter(tag => {
     const key = tagKey(tag);
     if (!key || seen.has(key)) return false;
@@ -190,6 +197,38 @@ export function migratePaperTags(storage) {
   storage.setItem(TAG_MIGRATION_KEY, 'complete');
 }
 
+export function simplifyPaperTags(storage) {
+  if (storage.getItem(SIMPLE_TAG_MIGRATION_KEY) === 'complete') return;
+  const raw = storage.getItem(STORAGE_KEY);
+  const existing = raw === null ? defaultPapers : JSON.parse(raw);
+  normalizePapers(existing);
+  const curatedByKey = new Map();
+  for (const paper of [...summaryPapers, ...feishuPapers]) {
+    for (const key of paperKeys(paper)) curatedByKey.set(key, paper);
+  }
+  const updated = existing.map(paper => {
+    const curated = paperKeys(paper).map(key => curatedByKey.get(key)).find(Boolean);
+    if (!curated) return paper;
+    const tags = normalizeTags(paper.tags);
+    const retired = new Set(curated.keywords.map(tagKey));
+    return {
+      ...paper,
+      tags: normalizeTags([...curated.tags, ...tags.filter(tag =>
+        !retired.has(tagKey(tag)) && !/^p[012]$/i.test(tag))]),
+      priority: paper.priority ?? tags.find(tag => /^p[012]$/i.test(tag))?.toUpperCase() ?? curated.priority,
+      // Former tag details stay searchable without crowding the filter controls.
+      keywords: normalizeTags([
+        ...(Array.isArray(paper.keywords) ? paper.keywords : []), ...curated.keywords,
+      ]),
+    };
+  });
+  if (raw !== null && storage.getItem(SIMPLE_TAG_BACKUP_KEY) === null) {
+    storage.setItem(SIMPLE_TAG_BACKUP_KEY, raw);
+  }
+  savePapers(storage, updated);
+  storage.setItem(SIMPLE_TAG_MIGRATION_KEY, 'complete');
+}
+
 export function savePapers(storage, papers) {
   storage.setItem(STORAGE_KEY, JSON.stringify(papers.map(paper => ({ ...paper, tags: paperTags(paper) }))));
 }
@@ -203,6 +242,7 @@ export function filterPapers(papers, { category = 'all', status = 'all', query =
     if (!tags.every(tag => ownTags.includes(tagKey(tag)))) return false;
     const text = [paper.title, paper.meta, paper.summary, paper.notes, paper.sourceName,
       paper.url, categoryLabel(paper.category), ...paper.tags,
+      paper.priority, ...(Array.isArray(paper.keywords) ? paper.keywords : []),
       ...(Array.isArray(paper.aliases) ? paper.aliases : [])].join(' ').toLocaleLowerCase();
     return words.every(word => text.includes(word));
   });

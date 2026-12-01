@@ -27,13 +27,13 @@ GitHub 仓库：<https://github.com/Zixuan-Fu/Action>
 
 ### Summary 专题
 
-Summary 分类收录 65 篇 Agent Summary、Context Compaction / Folding、Agent Memory、Trajectory / Prompt Compression、摘要基础和评测文献，附研究方向与 P0/P1/P2 阅读优先级 tag。原 44 篇的来源见 [核验清单](docs/summary-papers.md)，数据位于 `assets/summary-papers.js`；飞书文档补充 21 篇，跳过 15 篇已有论文，详见 [补充与去重清单](docs/feishu-papers.md)，新增数据位于 `assets/feishu-papers.js`。新增条目默认待读，个人笔记与总结留空。
+Summary 分类收录 65 篇 Agent Summary、Context Compaction / Folding、Agent Memory、Trajectory / Prompt Compression、摘要基础和评测文献，附通用标签与独立的 P0/P1/P2 阅读优先级。原 44 篇的来源见 [核验清单](docs/summary-papers.md)，数据位于 `assets/summary-papers.js`；飞书文档补充 21 篇，跳过 15 篇已有论文，详见 [补充与去重清单](docs/feishu-papers.md)，新增数据位于 `assets/feishu-papers.js`。新增条目默认待读，个人笔记与总结留空。
 
 首次打开论文列表或详情页会自动进行一次性导入。已有论文按标题或规范化来源链接去重，保留原分类、状态、笔记和自定义字段；浏览器中的原始数据会先备份到 `xing-paper-library:summary-20261201:backup`。完成后记录迁移标记，刷新不会重复导入；无效原数据不会被替换。
 
 飞书补充使用独立迁移标记 `xing-paper-library:feishu-20261201` 和备份 `xing-paper-library:feishu-20261201:backup`，已导入原合集的浏览器也会收到新增论文。按标题、别名或 arXiv 编号去重，不覆盖旧笔记，也不恢复此前删除的条目。
 
-Summary 文章统一有 `summary` 标签；训练方法用小写 `sft`、`rl`，可同时筛选。2026-12-02 的标签迁移也会更新已经导入的浏览器数据，原始记录独立备份。方法依据和迁移说明见 [论文标签](docs/paper-tags.md)。
+Summary 合集使用 10 种通用标签：`summary`、`sft`、`rl`、`training-free`、`memory`、`coding`、`benchmark`、`survey`、`theory`、`dataset`。优先级显示在作者日期旁；原细分标签和论文简称保留为可搜索关键词。2026-12-02 的两次标签迁移也会更新已经导入的浏览器数据，原始记录独立备份，个人标签保留。方法依据和迁移说明见 [论文标签](docs/paper-tags.md)。
 
 Markdown 使用随网站发布的 Marked 解析器，预览和保存后的展示使用同一套渲染；不依赖外部 CDN。原始 HTML 会作为文字显示。
 

@@ -8,11 +8,8 @@ export const summaryPapers = [
     "url": "https://arxiv.org/abs/2510.24699",
     "category": "summary",
     "tags": [
-      "P0",
-      "Agent Compact",
-      "sft",
-      "Midtrain",
-      "summary"
+      "summary",
+      "sft"
     ],
     "status": "queued",
     "notes": "",
@@ -36,7 +33,12 @@ export const summaryPapers = [
     ],
     "publishedAt": "2025-10-28",
     "dateType": "first-submission",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P0",
+    "keywords": [
+      "Agent Compact",
+      "Midtrain"
+    ]
   },
   {
     "id": "summary-resum",
@@ -45,12 +47,9 @@ export const summaryPapers = [
     "url": "https://arxiv.org/abs/2509.13313",
     "category": "summary",
     "tags": [
-      "P0",
-      "Agent Compact",
-      "rl",
-      "Continuation",
+      "summary",
       "sft",
-      "summary"
+      "rl"
     ],
     "status": "queued",
     "notes": "",
@@ -75,7 +74,12 @@ export const summaryPapers = [
     ],
     "publishedAt": "2025-09-16",
     "dateType": "first-submission",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P0",
+    "keywords": [
+      "Agent Compact",
+      "Continuation"
+    ]
   },
   {
     "id": "summary-context-folding",
@@ -84,11 +88,8 @@ export const summaryPapers = [
     "url": "https://arxiv.org/abs/2510.11967",
     "category": "summary",
     "tags": [
-      "P0",
-      "Agent Compact",
-      "Context Folding",
-      "rl",
-      "summary"
+      "summary",
+      "rl"
     ],
     "status": "queued",
     "notes": "",
@@ -104,7 +105,12 @@ export const summaryPapers = [
     ],
     "publishedAt": "2025-10-13",
     "dateType": "first-submission",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P0",
+    "keywords": [
+      "Agent Compact",
+      "Context Folding"
+    ]
   },
   {
     "id": "summary-acon",
@@ -113,11 +119,8 @@ export const summaryPapers = [
     "url": "https://arxiv.org/abs/2510.00615",
     "category": "summary",
     "tags": [
-      "P0",
-      "Agent Compact",
-      "Distillation",
-      "sft",
-      "summary"
+      "summary",
+      "sft"
     ],
     "status": "queued",
     "notes": "",
@@ -134,7 +137,12 @@ export const summaryPapers = [
     ],
     "publishedAt": "2025-10-01",
     "dateType": "first-submission",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P0",
+    "keywords": [
+      "Agent Compact",
+      "Distillation"
+    ]
   },
   {
     "id": "summary-supo",
@@ -143,12 +151,8 @@ export const summaryPapers = [
     "url": "https://arxiv.org/abs/2510.06727",
     "category": "summary",
     "tags": [
-      "P0",
-      "Agent Compact",
-      "rl",
-      "Continuation",
-      "SUPO",
-      "summary"
+      "summary",
+      "rl"
     ],
     "status": "queued",
     "notes": "",
@@ -164,7 +168,13 @@ export const summaryPapers = [
     ],
     "publishedAt": "2025-10-08",
     "dateType": "first-submission",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P0",
+    "keywords": [
+      "Agent Compact",
+      "Continuation",
+      "SUPO"
+    ]
   },
   {
     "id": "summary-cat",
@@ -173,13 +183,9 @@ export const summaryPapers = [
     "url": "https://arxiv.org/abs/2512.22087",
     "category": "summary",
     "tags": [
-      "P0",
-      "Agent Compact",
+      "summary",
       "sft",
-      "Midtrain",
-      "Coding Agent",
-      "CAT",
-      "summary"
+      "coding"
     ],
     "status": "queued",
     "notes": "",
@@ -195,7 +201,14 @@ export const summaryPapers = [
     ],
     "publishedAt": "2025-12-26",
     "dateType": "first-submission",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P0",
+    "keywords": [
+      "Agent Compact",
+      "Midtrain",
+      "Coding Agent",
+      "CAT"
+    ]
   },
   {
     "id": "summary-compactionrl",
@@ -204,11 +217,9 @@ export const summaryPapers = [
     "url": "https://arxiv.org/abs/2607.05378",
     "category": "summary",
     "tags": [
-      "P0",
-      "Agent Compact",
+      "summary",
       "rl",
-      "Coding Agent",
-      "summary"
+      "coding"
     ],
     "status": "queued",
     "notes": "",
@@ -222,7 +233,12 @@ export const summaryPapers = [
     ],
     "publishedAt": "2026-07-06",
     "dateType": "first-submission",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P0",
+    "keywords": [
+      "Agent Compact",
+      "Coding Agent"
+    ]
   },
   {
     "id": "summary-recap",
@@ -231,11 +247,8 @@ export const summaryPapers = [
     "url": "https://arxiv.org/abs/2611.31258",
     "category": "summary",
     "tags": [
-      "P0",
-      "Agent Compact",
-      "rl",
-      "Behavior Consistency",
-      "summary"
+      "summary",
+      "rl"
     ],
     "status": "queued",
     "notes": "",
@@ -247,7 +260,12 @@ export const summaryPapers = [
     ],
     "publishedAt": "2026-10-19",
     "dateType": "first-submission",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P0",
+    "keywords": [
+      "Agent Compact",
+      "Behavior Consistency"
+    ]
   },
   {
     "id": "summary-autocompact",
@@ -256,12 +274,10 @@ export const summaryPapers = [
     "url": "https://arxiv.org/abs/2610.02163",
     "category": "summary",
     "tags": [
-      "P0",
-      "Agent Compact",
+      "summary",
       "sft",
       "rl",
-      "Coding Agent",
-      "summary"
+      "coding"
     ],
     "status": "queued",
     "notes": "",
@@ -275,7 +291,12 @@ export const summaryPapers = [
     ],
     "publishedAt": "2026-10-01",
     "dateType": "first-submission",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P0",
+    "keywords": [
+      "Agent Compact",
+      "Coding Agent"
+    ]
   },
   {
     "id": "summary-selfcompact",
@@ -284,11 +305,8 @@ export const summaryPapers = [
     "url": "https://arxiv.org/abs/2606.23525",
     "category": "summary",
     "tags": [
-      "P1",
-      "Agent Compact",
-      "Training-free",
-      "SelfCompact",
-      "summary"
+      "summary",
+      "training-free"
     ],
     "status": "queued",
     "notes": "",
@@ -305,7 +323,12 @@ export const summaryPapers = [
     ],
     "publishedAt": "2026-06-22",
     "dateType": "first-submission",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P1",
+    "keywords": [
+      "Agent Compact",
+      "SelfCompact"
+    ]
   },
   {
     "id": "summary-acm",
@@ -314,11 +337,9 @@ export const summaryPapers = [
     "url": "https://arxiv.org/abs/2607.23809",
     "category": "summary",
     "tags": [
-      "P1",
-      "Agent Compact",
+      "summary",
       "sft",
-      "Agent Memory",
-      "summary"
+      "memory"
     ],
     "status": "queued",
     "notes": "",
@@ -333,7 +354,12 @@ export const summaryPapers = [
     ],
     "publishedAt": "2026-07-26",
     "dateType": "first-submission",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P1",
+    "keywords": [
+      "Agent Compact",
+      "Agent Memory"
+    ]
   },
   {
     "id": "summary-adacom",
@@ -342,13 +368,9 @@ export const summaryPapers = [
     "url": "https://arxiv.org/abs/2605.30785",
     "category": "summary",
     "tags": [
-      "P1",
-      "Agent Compact",
-      "rl",
-      "Context Manager",
-      "AdaCoM",
+      "summary",
       "sft",
-      "summary"
+      "rl"
     ],
     "status": "queued",
     "notes": "",
@@ -366,7 +388,13 @@ export const summaryPapers = [
     ],
     "publishedAt": "2026-05-29",
     "dateType": "first-submission",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P1",
+    "keywords": [
+      "Agent Compact",
+      "Context Manager",
+      "AdaCoM"
+    ]
   },
   {
     "id": "summary-mem1",
@@ -375,11 +403,9 @@ export const summaryPapers = [
     "url": "https://arxiv.org/abs/2506.15841",
     "category": "summary",
     "tags": [
-      "P0",
-      "Agent Memory",
+      "summary",
       "rl",
-      "Recursive Summary",
-      "summary"
+      "memory"
     ],
     "status": "queued",
     "notes": "",
@@ -397,7 +423,12 @@ export const summaryPapers = [
     ],
     "publishedAt": "2025-06-18",
     "dateType": "first-submission",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P0",
+    "keywords": [
+      "Agent Memory",
+      "Recursive Summary"
+    ]
   },
   {
     "id": "summary-memagent",
@@ -406,11 +437,9 @@ export const summaryPapers = [
     "url": "https://arxiv.org/abs/2507.02259",
     "category": "summary",
     "tags": [
-      "P0",
-      "Agent Memory",
+      "summary",
       "rl",
-      "Recursive Summary",
-      "summary"
+      "memory"
     ],
     "status": "queued",
     "notes": "",
@@ -430,7 +459,12 @@ export const summaryPapers = [
     ],
     "publishedAt": "2025-07-03",
     "dateType": "first-submission",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P0",
+    "keywords": [
+      "Agent Memory",
+      "Recursive Summary"
+    ]
   },
   {
     "id": "summary-hiagent",
@@ -439,10 +473,8 @@ export const summaryPapers = [
     "url": "https://arxiv.org/abs/2408.09559",
     "category": "summary",
     "tags": [
-      "P1",
-      "Agent Memory",
-      "Hierarchical Memory",
-      "summary"
+      "summary",
+      "memory"
     ],
     "status": "queued",
     "notes": "",
@@ -457,7 +489,12 @@ export const summaryPapers = [
     ],
     "publishedAt": "2024-08-18",
     "dateType": "first-submission",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P1",
+    "keywords": [
+      "Agent Memory",
+      "Hierarchical Memory"
+    ]
   },
   {
     "id": "summary-memgpt",
@@ -466,10 +503,8 @@ export const summaryPapers = [
     "url": "https://arxiv.org/abs/2310.08560",
     "category": "summary",
     "tags": [
-      "P1",
-      "Agent Memory",
-      "Memory Architecture",
-      "summary"
+      "summary",
+      "memory"
     ],
     "status": "queued",
     "notes": "",
@@ -485,7 +520,12 @@ export const summaryPapers = [
     ],
     "publishedAt": "2023-10-12",
     "dateType": "first-submission",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P1",
+    "keywords": [
+      "Agent Memory",
+      "Memory Architecture"
+    ]
   },
   {
     "id": "summary-swe-mem",
@@ -494,12 +534,11 @@ export const summaryPapers = [
     "url": "https://aclanthology.org/2026.emnlp-main.1312/",
     "category": "summary",
     "tags": [
-      "P0",
-      "Agent Memory",
+      "summary",
       "sft",
       "rl",
-      "Coding Agent",
-      "summary"
+      "memory",
+      "coding"
     ],
     "status": "queued",
     "notes": "",
@@ -516,7 +555,12 @@ export const summaryPapers = [
     ],
     "publishedAt": "2026-10",
     "dateType": "publication",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P0",
+    "keywords": [
+      "Agent Memory",
+      "Coding Agent"
+    ]
   },
   {
     "id": "summary-compass",
@@ -525,10 +569,8 @@ export const summaryPapers = [
     "url": "https://aclanthology.org/2026.acl-long.152/",
     "category": "summary",
     "tags": [
-      "P1",
-      "Agent Memory",
-      "Context Manager",
-      "summary"
+      "summary",
+      "memory"
     ],
     "status": "queued",
     "notes": "",
@@ -543,7 +585,12 @@ export const summaryPapers = [
     ],
     "publishedAt": "2026-07",
     "dateType": "publication",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P1",
+    "keywords": [
+      "Agent Memory",
+      "Context Manager"
+    ]
   },
   {
     "id": "summary-foldact",
@@ -552,12 +599,10 @@ export const summaryPapers = [
     "url": "https://arxiv.org/abs/2512.22733",
     "category": "summary",
     "tags": [
-      "P0",
-      "Agent Memory",
-      "Context Folding",
-      "rl",
+      "summary",
       "sft",
-      "summary"
+      "rl",
+      "memory"
     ],
     "status": "queued",
     "notes": "",
@@ -570,7 +615,12 @@ export const summaryPapers = [
     ],
     "publishedAt": "2025-12-28",
     "dateType": "first-submission",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P0",
+    "keywords": [
+      "Agent Memory",
+      "Context Folding"
+    ]
   },
   {
     "id": "summary-ziprl",
@@ -579,12 +629,10 @@ export const summaryPapers = [
     "url": "https://arxiv.org/abs/2605.28069",
     "category": "summary",
     "tags": [
-      "P1",
-      "Agent Memory",
-      "rl",
-      "Adaptive Compression",
+      "summary",
       "sft",
-      "summary"
+      "rl",
+      "memory"
     ],
     "status": "queued",
     "notes": "",
@@ -600,7 +648,12 @@ export const summaryPapers = [
     ],
     "publishedAt": "2026-05-27",
     "dateType": "first-submission",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P1",
+    "keywords": [
+      "Agent Memory",
+      "Adaptive Compression"
+    ]
   },
   {
     "id": "summary-statecomp",
@@ -609,10 +662,8 @@ export const summaryPapers = [
     "url": "https://arxiv.org/abs/2609.27298",
     "category": "summary",
     "tags": [
-      "P1",
-      "Agent Memory",
-      "Compression Timing",
-      "summary"
+      "summary",
+      "memory"
     ],
     "status": "queued",
     "notes": "",
@@ -630,7 +681,12 @@ export const summaryPapers = [
     ],
     "publishedAt": "2026-09-23",
     "dateType": "first-submission",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P1",
+    "keywords": [
+      "Agent Memory",
+      "Compression Timing"
+    ]
   },
   {
     "id": "summary-pace",
@@ -639,10 +695,8 @@ export const summaryPapers = [
     "url": "https://aclanthology.org/2026.acl-long.1252/",
     "category": "summary",
     "tags": [
-      "P1",
-      "Agent Memory",
-      "Context Selection",
-      "summary"
+      "summary",
+      "memory"
     ],
     "status": "queued",
     "notes": "",
@@ -662,7 +716,12 @@ export const summaryPapers = [
     ],
     "publishedAt": "2026-07",
     "dateType": "publication",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P1",
+    "keywords": [
+      "Agent Memory",
+      "Context Selection"
+    ]
   },
   {
     "id": "summary-complexity-trap",
@@ -671,10 +730,6 @@ export const summaryPapers = [
     "url": "https://arxiv.org/abs/2508.21433",
     "category": "summary",
     "tags": [
-      "P0",
-      "Trajectory Compression",
-      "Observation Masking",
-      "Baseline",
       "summary"
     ],
     "status": "queued",
@@ -689,7 +744,13 @@ export const summaryPapers = [
     ],
     "publishedAt": "2025-08-29",
     "dateType": "first-submission",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P0",
+    "keywords": [
+      "Trajectory Compression",
+      "Observation Masking",
+      "Baseline"
+    ]
   },
   {
     "id": "summary-agentdiet",
@@ -698,12 +759,9 @@ export const summaryPapers = [
     "url": "https://arxiv.org/abs/2509.23586",
     "category": "summary",
     "tags": [
-      "P1",
-      "Trajectory Compression",
-      "Training-free",
-      "Coding Agent",
-      "AgentDiet",
-      "summary"
+      "summary",
+      "training-free",
+      "coding"
     ],
     "status": "queued",
     "notes": "",
@@ -716,7 +774,13 @@ export const summaryPapers = [
     ],
     "publishedAt": "2025-09-28",
     "dateType": "first-submission",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P1",
+    "keywords": [
+      "Trajectory Compression",
+      "Coding Agent",
+      "AgentDiet"
+    ]
   },
   {
     "id": "summary-swe-pruner",
@@ -725,12 +789,9 @@ export const summaryPapers = [
     "url": "https://arxiv.org/abs/2601.16746",
     "category": "summary",
     "tags": [
-      "P1",
-      "Trajectory Compression",
-      "Context Pruning",
-      "Coding Agent",
+      "summary",
       "sft",
-      "summary"
+      "coding"
     ],
     "status": "queued",
     "notes": "",
@@ -749,7 +810,13 @@ export const summaryPapers = [
     ],
     "publishedAt": "2026-01-23",
     "dateType": "first-submission",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P1",
+    "keywords": [
+      "Trajectory Compression",
+      "Context Pruning",
+      "Coding Agent"
+    ]
   },
   {
     "id": "summary-cliffcompaction",
@@ -758,11 +825,9 @@ export const summaryPapers = [
     "url": "https://arxiv.org/abs/2609.26779",
     "category": "summary",
     "tags": [
-      "P1",
-      "Trajectory Compression",
-      "Training-free",
-      "Coding Agent",
-      "summary"
+      "summary",
+      "training-free",
+      "coding"
     ],
     "status": "queued",
     "notes": "",
@@ -775,7 +840,12 @@ export const summaryPapers = [
     ],
     "publishedAt": "2026-09-22",
     "dateType": "first-submission",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P1",
+    "keywords": [
+      "Trajectory Compression",
+      "Coding Agent"
+    ]
   },
   {
     "id": "summary-source-judged",
@@ -784,12 +854,8 @@ export const summaryPapers = [
     "url": "https://arxiv.org/abs/2610.20927",
     "category": "summary",
     "tags": [
-      "P1",
-      "Trajectory Compression",
-      "Faithfulness",
-      "Training-free",
-      "SJC",
-      "summary"
+      "summary",
+      "training-free"
     ],
     "status": "queued",
     "notes": "",
@@ -800,7 +866,13 @@ export const summaryPapers = [
     ],
     "publishedAt": "2026-10-14",
     "dateType": "first-submission",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P1",
+    "keywords": [
+      "Trajectory Compression",
+      "Faithfulness",
+      "SJC"
+    ]
   },
   {
     "id": "summary-trace",
@@ -809,11 +881,6 @@ export const summaryPapers = [
     "url": "https://arxiv.org/abs/2608.06503",
     "category": "summary",
     "tags": [
-      "P1",
-      "Trajectory Compression",
-      "Evaluation",
-      "Reliability",
-      "TRACE",
       "summary"
     ],
     "status": "queued",
@@ -828,7 +895,14 @@ export const summaryPapers = [
     ],
     "publishedAt": "2026-08-06",
     "dateType": "first-submission",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P1",
+    "keywords": [
+      "Trajectory Compression",
+      "Evaluation",
+      "Reliability",
+      "TRACE"
+    ]
   },
   {
     "id": "summary-llmlingua",
@@ -837,11 +911,8 @@ export const summaryPapers = [
     "url": "https://arxiv.org/abs/2310.05736",
     "category": "summary",
     "tags": [
-      "P2",
-      "Prompt Compression",
-      "Token Pruning",
-      "sft",
-      "summary"
+      "summary",
+      "sft"
     ],
     "status": "queued",
     "notes": "",
@@ -855,7 +926,12 @@ export const summaryPapers = [
     ],
     "publishedAt": "2023-10-09",
     "dateType": "first-submission",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P2",
+    "keywords": [
+      "Prompt Compression",
+      "Token Pruning"
+    ]
   },
   {
     "id": "summary-longllmlingua",
@@ -864,9 +940,6 @@ export const summaryPapers = [
     "url": "https://arxiv.org/abs/2310.06839",
     "category": "summary",
     "tags": [
-      "P2",
-      "Prompt Compression",
-      "Long Context",
       "summary"
     ],
     "status": "queued",
@@ -883,7 +956,12 @@ export const summaryPapers = [
     ],
     "publishedAt": "2023-10-10",
     "dateType": "first-submission",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P2",
+    "keywords": [
+      "Prompt Compression",
+      "Long Context"
+    ]
   },
   {
     "id": "summary-llmlingua-2",
@@ -892,12 +970,8 @@ export const summaryPapers = [
     "url": "https://arxiv.org/abs/2403.12968",
     "category": "summary",
     "tags": [
-      "P1",
-      "Prompt Compression",
-      "Distillation",
-      "Faithfulness",
-      "sft",
-      "summary"
+      "summary",
+      "sft"
     ],
     "status": "queued",
     "notes": "",
@@ -919,7 +993,13 @@ export const summaryPapers = [
     ],
     "publishedAt": "2024-03-19",
     "dateType": "first-submission",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P1",
+    "keywords": [
+      "Prompt Compression",
+      "Distillation",
+      "Faithfulness"
+    ]
   },
   {
     "id": "summary-recomp",
@@ -928,12 +1008,8 @@ export const summaryPapers = [
     "url": "https://arxiv.org/abs/2310.04408",
     "category": "summary",
     "tags": [
-      "P1",
-      "Prompt Compression",
-      "RAG",
-      "Task-aware Compression",
-      "sft",
-      "summary"
+      "summary",
+      "sft"
     ],
     "status": "queued",
     "notes": "",
@@ -945,7 +1021,13 @@ export const summaryPapers = [
     ],
     "publishedAt": "2023-10-06",
     "dateType": "first-submission",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P1",
+    "keywords": [
+      "Prompt Compression",
+      "RAG",
+      "Task-aware Compression"
+    ]
   },
   {
     "id": "summary-memory-r1",
@@ -954,11 +1036,9 @@ export const summaryPapers = [
     "url": "https://arxiv.org/abs/2508.19828",
     "category": "summary",
     "tags": [
-      "P1",
-      "Prompt Compression",
-      "Agent Memory",
+      "summary",
       "rl",
-      "summary"
+      "memory"
     ],
     "status": "queued",
     "notes": "",
@@ -980,7 +1060,12 @@ export const summaryPapers = [
     ],
     "publishedAt": "2025-08-27",
     "dateType": "first-submission",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P1",
+    "keywords": [
+      "Prompt Compression",
+      "Agent Memory"
+    ]
   },
   {
     "id": "summary-human-feedback",
@@ -989,12 +1074,9 @@ export const summaryPapers = [
     "url": "https://arxiv.org/abs/2009.01325",
     "category": "summary",
     "tags": [
-      "P2",
-      "基础 Summary",
-      "RLHF",
+      "summary",
       "sft",
-      "rl",
-      "summary"
+      "rl"
     ],
     "status": "queued",
     "notes": "",
@@ -1012,7 +1094,12 @@ export const summaryPapers = [
     ],
     "publishedAt": "2020-09-02",
     "dateType": "first-submission",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P2",
+    "keywords": [
+      "基础 Summary",
+      "RLHF"
+    ]
   },
   {
     "id": "summary-recursive-books",
@@ -1021,13 +1108,9 @@ export const summaryPapers = [
     "url": "https://arxiv.org/abs/2109.10862",
     "category": "summary",
     "tags": [
-      "P1",
-      "基础 Summary",
-      "Recursive Summary",
-      "RLHF",
+      "summary",
       "sft",
-      "rl",
-      "summary"
+      "rl"
     ],
     "status": "queued",
     "notes": "",
@@ -1043,7 +1126,13 @@ export const summaryPapers = [
     ],
     "publishedAt": "2021-09-22",
     "dateType": "first-submission",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P1",
+    "keywords": [
+      "基础 Summary",
+      "Recursive Summary",
+      "RLHF"
+    ]
   },
   {
     "id": "summary-summn",
@@ -1052,11 +1141,8 @@ export const summaryPapers = [
     "url": "https://arxiv.org/abs/2110.10150",
     "category": "summary",
     "tags": [
-      "P2",
-      "基础 Summary",
-      "Hierarchical Summary",
-      "sft",
-      "summary"
+      "summary",
+      "sft"
     ],
     "status": "queued",
     "notes": "",
@@ -1074,7 +1160,12 @@ export const summaryPapers = [
     ],
     "publishedAt": "2021-10-16",
     "dateType": "first-submission",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P2",
+    "keywords": [
+      "基础 Summary",
+      "Hierarchical Summary"
+    ]
   },
   {
     "id": "summary-booksum",
@@ -1083,10 +1174,8 @@ export const summaryPapers = [
     "url": "https://arxiv.org/abs/2105.08209",
     "category": "summary",
     "tags": [
-      "P2",
-      "基础 Summary",
-      "Dataset",
-      "summary"
+      "summary",
+      "dataset"
     ],
     "status": "queued",
     "notes": "",
@@ -1100,7 +1189,11 @@ export const summaryPapers = [
     ],
     "publishedAt": "2021-05-18",
     "dateType": "first-submission",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P2",
+    "keywords": [
+      "基础 Summary"
+    ]
   },
   {
     "id": "summary-recursive-dialogue",
@@ -1109,10 +1202,6 @@ export const summaryPapers = [
     "url": "https://arxiv.org/abs/2308.15022",
     "category": "summary",
     "tags": [
-      "P1",
-      "基础 Summary",
-      "Recursive Summary",
-      "Dialogue Memory",
       "summary"
     ],
     "status": "queued",
@@ -1128,7 +1217,13 @@ export const summaryPapers = [
     ],
     "publishedAt": "2023-08-29",
     "dateType": "first-submission",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P1",
+    "keywords": [
+      "基础 Summary",
+      "Recursive Summary",
+      "Dialogue Memory"
+    ]
   },
   {
     "id": "summary-compact-process-bench",
@@ -1137,11 +1232,8 @@ export const summaryPapers = [
     "url": "https://compaction-eval.github.io/CompAct-Bench/",
     "category": "summary",
     "tags": [
-      "P0",
-      "Benchmark",
-      "Evaluation",
-      "Continuation",
-      "summary"
+      "summary",
+      "benchmark"
     ],
     "status": "queued",
     "notes": "",
@@ -1161,7 +1253,12 @@ export const summaryPapers = [
     ],
     "publishedAt": "2026",
     "dateType": "year-only",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P0",
+    "keywords": [
+      "Evaluation",
+      "Continuation"
+    ]
   },
   {
     "id": "summary-compactionbench",
@@ -1170,11 +1267,9 @@ export const summaryPapers = [
     "url": "https://www.preprints.org/manuscript/202611.0780",
     "category": "summary",
     "tags": [
-      "P1",
-      "Benchmark",
-      "Evaluation",
-      "Coding Agent",
-      "summary"
+      "summary",
+      "coding",
+      "benchmark"
     ],
     "status": "queued",
     "notes": "",
@@ -1191,7 +1286,12 @@ export const summaryPapers = [
     ],
     "publishedAt": "2026-11-09",
     "dateType": "publication",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P1",
+    "keywords": [
+      "Evaluation",
+      "Coding Agent"
+    ]
   },
   {
     "id": "summary-compact-bench",
@@ -1200,11 +1300,9 @@ export const summaryPapers = [
     "url": "https://arxiv.org/abs/2610.31710",
     "category": "summary",
     "tags": [
-      "P1",
-      "Benchmark",
-      "Evaluation",
-      "Coding Agent",
-      "summary"
+      "summary",
+      "coding",
+      "benchmark"
     ],
     "status": "queued",
     "notes": "",
@@ -1218,7 +1316,12 @@ export const summaryPapers = [
     ],
     "publishedAt": "2026-10-22",
     "dateType": "first-submission",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P1",
+    "keywords": [
+      "Evaluation",
+      "Coding Agent"
+    ]
   },
   {
     "id": "summary-compression-survey",
@@ -1227,10 +1330,8 @@ export const summaryPapers = [
     "url": "https://aclanthology.org/2026.emnlp-main.2396/",
     "category": "summary",
     "tags": [
-      "P1",
-      "Survey",
-      "Context Compression",
-      "summary"
+      "summary",
+      "survey"
     ],
     "status": "queued",
     "notes": "",
@@ -1250,7 +1351,11 @@ export const summaryPapers = [
     ],
     "publishedAt": "2026-10",
     "dateType": "publication",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P1",
+    "keywords": [
+      "Context Compression"
+    ]
   },
   {
     "id": "summary-rate-distortion",
@@ -1259,10 +1364,8 @@ export const summaryPapers = [
     "url": "https://arxiv.org/abs/2607.08032",
     "category": "summary",
     "tags": [
-      "P2",
-      "Theory",
-      "Rate-Distortion",
-      "summary"
+      "summary",
+      "theory"
     ],
     "status": "queued",
     "notes": "",
@@ -1273,7 +1376,11 @@ export const summaryPapers = [
     ],
     "publishedAt": "2026-07-09",
     "dateType": "first-submission",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P2",
+    "keywords": [
+      "Rate-Distortion"
+    ]
   },
   {
     "id": "summary-memory-survey",
@@ -1282,10 +1389,9 @@ export const summaryPapers = [
     "url": "https://arxiv.org/abs/2404.13501",
     "category": "summary",
     "tags": [
-      "P2",
-      "Survey",
-      "Agent Memory",
-      "summary"
+      "summary",
+      "memory",
+      "survey"
     ],
     "status": "queued",
     "notes": "",
@@ -1303,6 +1409,10 @@ export const summaryPapers = [
     ],
     "publishedAt": "2024-04-21",
     "dateType": "first-submission",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P2",
+    "keywords": [
+      "Agent Memory"
+    ]
   }
 ];

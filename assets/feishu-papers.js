@@ -8,12 +8,8 @@ export const feishuPapers = [
     "url": "https://arxiv.org/abs/2605.08580",
     "category": "summary",
     "tags": [
-      "P0",
-      "Agent Compact",
-      "Compaction Validation",
-      "Asynchronous Compaction",
-      "Training-free",
-      "summary"
+      "summary",
+      "training-free"
     ],
     "status": "queued",
     "notes": "",
@@ -29,6 +25,12 @@ export const feishuPapers = [
     "verifiedAt": "2026-12-01",
     "aliases": [
       "Slipstream"
+    ],
+    "priority": "P0",
+    "keywords": [
+      "Agent Compact",
+      "Compaction Validation",
+      "Asynchronous Compaction"
     ]
   },
   {
@@ -38,12 +40,8 @@ export const feishuPapers = [
     "url": "https://arxiv.org/abs/2606.11213",
     "category": "summary",
     "tags": [
-      "P1",
-      "Agent Compact",
-      "Context Eviction",
-      "Training-free",
-      "CWL",
-      "summary"
+      "summary",
+      "training-free"
     ],
     "status": "queued",
     "notes": "",
@@ -58,6 +56,12 @@ export const feishuPapers = [
     "aliases": [
       "Beyond Compaction",
       "CWL"
+    ],
+    "priority": "P1",
+    "keywords": [
+      "Agent Compact",
+      "Context Eviction",
+      "CWL"
     ]
   },
   {
@@ -67,10 +71,8 @@ export const feishuPapers = [
     "url": "https://arxiv.org/abs/2608.01326",
     "category": "summary",
     "tags": [
-      "P2",
-      "Theory",
-      "Context Compression",
-      "summary"
+      "summary",
+      "theory"
     ],
     "status": "queued",
     "notes": "",
@@ -83,7 +85,11 @@ export const feishuPapers = [
     ],
     "publishedAt": "2026-08-02",
     "dateType": "first-submission",
-    "verifiedAt": "2026-12-01"
+    "verifiedAt": "2026-12-01",
+    "priority": "P2",
+    "keywords": [
+      "Context Compression"
+    ]
   },
   {
     "id": "summary-single-action-compaction",
@@ -92,10 +98,6 @@ export const feishuPapers = [
     "url": "https://arxiv.org/abs/2611.05306",
     "category": "summary",
     "tags": [
-      "P0",
-      "Agent Compact",
-      "Single-Action Compaction",
-      "SAC",
       "summary"
     ],
     "status": "queued",
@@ -122,6 +124,12 @@ export const feishuPapers = [
       "You don’t need long context",
       "Single-Action Compaction",
       "SAC"
+    ],
+    "priority": "P0",
+    "keywords": [
+      "Agent Compact",
+      "Single-Action Compaction",
+      "SAC"
     ]
   },
   {
@@ -131,11 +139,8 @@ export const feishuPapers = [
     "url": "https://arxiv.org/abs/2601.07190",
     "category": "summary",
     "tags": [
-      "P1",
-      "Agent Compact",
-      "Active Context Management",
-      "Training-free",
-      "summary"
+      "summary",
+      "training-free"
     ],
     "status": "queued",
     "notes": "",
@@ -148,6 +153,11 @@ export const feishuPapers = [
     "verifiedAt": "2026-12-01",
     "aliases": [
       "Active Context Compression"
+    ],
+    "priority": "P1",
+    "keywords": [
+      "Agent Compact",
+      "Active Context Management"
     ]
   },
   {
@@ -157,13 +167,10 @@ export const feishuPapers = [
     "url": "https://arxiv.org/abs/2603.04257",
     "category": "summary",
     "tags": [
-      "P0",
-      "Agent Memory",
+      "summary",
       "sft",
       "rl",
-      "Indexed Memory",
-      "MemexRL",
-      "summary"
+      "memory"
     ],
     "status": "queued",
     "notes": "",
@@ -180,6 +187,12 @@ export const feishuPapers = [
     "aliases": [
       "MemexRL",
       "Memex(RL)"
+    ],
+    "priority": "P0",
+    "keywords": [
+      "Agent Memory",
+      "Indexed Memory",
+      "MemexRL"
     ]
   },
   {
@@ -189,11 +202,8 @@ export const feishuPapers = [
     "url": "https://arxiv.org/abs/2605.05191",
     "category": "summary",
     "tags": [
-      "P1",
-      "Agent Compact",
-      "sft",
-      "Context Management",
-      "summary"
+      "summary",
+      "sft"
     ],
     "status": "queued",
     "notes": "",
@@ -211,6 +221,11 @@ export const feishuPapers = [
     "verifiedAt": "2026-12-01",
     "aliases": [
       "LongSeeker"
+    ],
+    "priority": "P1",
+    "keywords": [
+      "Agent Compact",
+      "Context Management"
     ]
   },
   {
@@ -220,12 +235,9 @@ export const feishuPapers = [
     "url": "https://arxiv.org/abs/2608.28476",
     "category": "summary",
     "tags": [
-      "P0",
-      "Agent Compact",
+      "summary",
       "sft",
-      "rl",
-      "Context Management",
-      "summary"
+      "rl"
     ],
     "status": "queued",
     "notes": "",
@@ -244,6 +256,11 @@ export const feishuPapers = [
     "verifiedAt": "2026-12-01",
     "aliases": [
       "ContextPilot"
+    ],
+    "priority": "P0",
+    "keywords": [
+      "Agent Compact",
+      "Context Management"
     ]
   },
   {
@@ -253,12 +270,8 @@ export const feishuPapers = [
     "url": "https://arxiv.org/abs/2609.00865",
     "category": "summary",
     "tags": [
-      "P0",
-      "Agent Compact",
-      "rl",
-      "Training Replay",
-      "MemoryWalker",
-      "summary"
+      "summary",
+      "rl"
     ],
     "status": "queued",
     "notes": "",
@@ -276,6 +289,12 @@ export const feishuPapers = [
     "verifiedAt": "2026-12-01",
     "aliases": [
       "MemoryWalker"
+    ],
+    "priority": "P0",
+    "keywords": [
+      "Agent Compact",
+      "Training Replay",
+      "MemoryWalker"
     ]
   },
   {
@@ -285,12 +304,8 @@ export const feishuPapers = [
     "url": "https://arxiv.org/abs/2609.37725",
     "category": "summary",
     "tags": [
-      "P0",
-      "Agent Compact",
-      "rl",
-      "Context Management",
-      "CLM",
-      "summary"
+      "summary",
+      "rl"
     ],
     "status": "queued",
     "notes": "",
@@ -316,6 +331,12 @@ export const feishuPapers = [
     "aliases": [
       "Context Language Models (CLM)",
       "CLM"
+    ],
+    "priority": "P0",
+    "keywords": [
+      "Agent Compact",
+      "Context Management",
+      "CLM"
     ]
   },
   {
@@ -325,11 +346,8 @@ export const feishuPapers = [
     "url": "https://arxiv.org/abs/2610.21893",
     "category": "summary",
     "tags": [
-      "P0",
-      "Benchmark",
-      "Evaluation",
-      "Goal-Adaptive Compression",
-      "summary"
+      "summary",
+      "benchmark"
     ],
     "status": "queued",
     "notes": "",
@@ -351,6 +369,11 @@ export const feishuPapers = [
     "verifiedAt": "2026-12-01",
     "aliases": [
       "GACC-Bench"
+    ],
+    "priority": "P0",
+    "keywords": [
+      "Evaluation",
+      "Goal-Adaptive Compression"
     ]
   },
   {
@@ -360,11 +383,8 @@ export const feishuPapers = [
     "url": "https://arxiv.org/abs/2610.26827",
     "category": "summary",
     "tags": [
-      "P0",
-      "Benchmark",
-      "Evaluation",
-      "Evidence Preservation",
-      "summary"
+      "summary",
+      "benchmark"
     ],
     "status": "queued",
     "notes": "",
@@ -382,6 +402,11 @@ export const feishuPapers = [
     "verifiedAt": "2026-12-01",
     "aliases": [
       "KEEP-Bench"
+    ],
+    "priority": "P0",
+    "keywords": [
+      "Evaluation",
+      "Evidence Preservation"
     ]
   },
   {
@@ -391,11 +416,8 @@ export const feishuPapers = [
     "url": "https://arxiv.org/abs/2610.02736",
     "category": "summary",
     "tags": [
-      "P1",
-      "Benchmark",
-      "Evaluation",
-      "Dialogue Compression",
-      "summary"
+      "summary",
+      "benchmark"
     ],
     "status": "queued",
     "notes": "",
@@ -410,6 +432,11 @@ export const feishuPapers = [
     "verifiedAt": "2026-12-01",
     "aliases": [
       "TPBench"
+    ],
+    "priority": "P1",
+    "keywords": [
+      "Evaluation",
+      "Dialogue Compression"
     ]
   },
   {
@@ -419,11 +446,8 @@ export const feishuPapers = [
     "url": "https://arxiv.org/abs/2610.27301",
     "category": "summary",
     "tags": [
-      "P0",
-      "Benchmark",
-      "Evaluation",
-      "Future Queries",
-      "summary"
+      "summary",
+      "benchmark"
     ],
     "status": "queued",
     "notes": "",
@@ -442,6 +466,11 @@ export const feishuPapers = [
     "verifiedAt": "2026-12-01",
     "aliases": [
       "Questions That Come Later"
+    ],
+    "priority": "P0",
+    "keywords": [
+      "Evaluation",
+      "Future Queries"
     ]
   },
   {
@@ -451,12 +480,8 @@ export const feishuPapers = [
     "url": "https://arxiv.org/abs/2307.06945",
     "category": "summary",
     "tags": [
-      "P2",
-      "Prompt Compression",
-      "Latent Memory",
-      "ICAE",
-      "sft",
-      "summary"
+      "summary",
+      "sft"
     ],
     "status": "queued",
     "notes": "",
@@ -475,6 +500,12 @@ export const feishuPapers = [
     "aliases": [
       "In-context Autoencoder",
       "ICAE"
+    ],
+    "priority": "P2",
+    "keywords": [
+      "Prompt Compression",
+      "Latent Memory",
+      "ICAE"
     ]
   },
   {
@@ -484,12 +515,9 @@ export const feishuPapers = [
     "url": "https://arxiv.org/abs/2601.01885",
     "category": "summary",
     "tags": [
-      "P1",
-      "Agent Memory",
+      "summary",
       "rl",
-      "Memory Management",
-      "AgeMem",
-      "summary"
+      "memory"
     ],
     "status": "queued",
     "notes": "",
@@ -509,6 +537,12 @@ export const feishuPapers = [
     "aliases": [
       "AgeMem",
       "Agentic Memory"
+    ],
+    "priority": "P1",
+    "keywords": [
+      "Agent Memory",
+      "Memory Management",
+      "AgeMem"
     ]
   },
   {
@@ -518,12 +552,10 @@ export const feishuPapers = [
     "url": "https://arxiv.org/abs/2607.08716",
     "category": "summary",
     "tags": [
-      "P1",
-      "Agent Memory",
-      "Proactive Memory",
+      "summary",
       "sft",
       "rl",
-      "summary"
+      "memory"
     ],
     "status": "queued",
     "notes": "",
@@ -543,6 +575,11 @@ export const feishuPapers = [
     "verifiedAt": "2026-12-01",
     "aliases": [
       "Proactive Memory Agent"
+    ],
+    "priority": "P1",
+    "keywords": [
+      "Agent Memory",
+      "Proactive Memory"
     ]
   },
   {
@@ -552,11 +589,8 @@ export const feishuPapers = [
     "url": "https://arxiv.org/abs/2303.11366",
     "category": "summary",
     "tags": [
-      "P2",
-      "Agent Memory",
-      "Reflection",
-      "Verbal Reinforcement Learning",
-      "summary"
+      "summary",
+      "memory"
     ],
     "status": "queued",
     "notes": "",
@@ -574,6 +608,12 @@ export const feishuPapers = [
     "verifiedAt": "2026-12-01",
     "aliases": [
       "Reflexion"
+    ],
+    "priority": "P2",
+    "keywords": [
+      "Agent Memory",
+      "Reflection",
+      "Verbal Reinforcement Learning"
     ]
   },
   {
@@ -583,11 +623,8 @@ export const feishuPapers = [
     "url": "https://arxiv.org/abs/2304.03442",
     "category": "summary",
     "tags": [
-      "P2",
-      "Agent Memory",
-      "Reflection",
-      "Generative Agents",
-      "summary"
+      "summary",
+      "memory"
     ],
     "status": "queued",
     "notes": "",
@@ -605,6 +642,12 @@ export const feishuPapers = [
     "verifiedAt": "2026-12-01",
     "aliases": [
       "Generative Agents"
+    ],
+    "priority": "P2",
+    "keywords": [
+      "Agent Memory",
+      "Reflection",
+      "Generative Agents"
     ]
   },
   {
@@ -614,11 +657,8 @@ export const feishuPapers = [
     "url": "https://arxiv.org/abs/2410.10813",
     "category": "summary",
     "tags": [
-      "P1",
-      "Benchmark",
-      "Evaluation",
-      "Long-Term Memory",
-      "summary"
+      "summary",
+      "benchmark"
     ],
     "status": "queued",
     "notes": "",
@@ -636,6 +676,11 @@ export const feishuPapers = [
     "verifiedAt": "2026-12-01",
     "aliases": [
       "LongMemEval"
+    ],
+    "priority": "P1",
+    "keywords": [
+      "Evaluation",
+      "Long-Term Memory"
     ]
   },
   {
@@ -645,10 +690,6 @@ export const feishuPapers = [
     "url": "https://arxiv.org/abs/2512.24601",
     "category": "summary",
     "tags": [
-      "P1",
-      "Context Management",
-      "Recursive Inference",
-      "RLM",
       "summary"
     ],
     "status": "queued",
@@ -663,6 +704,12 @@ export const feishuPapers = [
     "dateType": "first-submission",
     "verifiedAt": "2026-12-01",
     "aliases": [
+      "RLM"
+    ],
+    "priority": "P1",
+    "keywords": [
+      "Context Management",
+      "Recursive Inference",
       "RLM"
     ]
   }
