@@ -27,6 +27,10 @@ GitHub 仓库：<https://github.com/Zixuan-Fu/Action>
 
 Markdown 使用随网站发布的 Marked 解析器，预览和保存后的展示使用同一套渲染；不依赖外部 CDN。原始 HTML 会作为文字显示。
 
+## “行”字标识
+
+导航、首页标题和页脚的“行”直接使用原字体 `LuoGuoChengMaoBiXiaoXingJianTi-2.ttf` 的 SVG 轮廓，内联在各页面中，首次显示无需下载字体或执行 JavaScript。大小沿用原有的响应式字号，颜色继承文字颜色；保留隐藏的“行”字供辅助阅读工具读取。首页下方的整句书法仍使用原字体。
+
 ## 本地运行
 
 无需安装依赖，在本目录执行：
