@@ -3,7 +3,8 @@ import {
   normalizeTags, normalizePapers, loadPapers, savePapers, filterPapers, collectTags, sourceInfo,
   importSummaryPapers, importFeishuPapers, migratePaperTags, simplifyPaperTags,
 } from './reading-store.js?v=20261202-simple-tags';
-import { escapeHtml as esc, renderNotes } from './reading-markdown.js?v=20261125-markdown';
+import { escapeHtml as esc, renderNotes } from './reading-markdown.js?v=20261202-media';
+import { saveImage, hydrateNoteImages } from './reading-images.js?v=20261202-media';
 
 const $ = selector => document.querySelector(selector);
 const library = $('#paperLibrary');
@@ -158,13 +159,16 @@ function notesEditor(id, rows, label) {
     <div class="markdown-toolbar" role="group" aria-label="总结编辑模式">
       <button type="button" data-markdown-mode="write" aria-pressed="true">编写 Markdown</button>
       <button type="button" data-markdown-mode="preview" aria-pressed="false" aria-controls="${id}Preview">预览</button>
+      <button type="button" data-image-insert>插入图片</button>
     </div>
+    <input type="file" data-image-files accept="image/png,image/jpeg,image/webp,image/gif" multiple aria-label="选择总结图片" hidden>
     <div data-markdown-write>
       <label for="${id}">${label}（Markdown）</label>
       <textarea id="${id}" name="notes" rows="${rows}" aria-describedby="${id}Help" placeholder="# 核心观点\n\n写下你的理解、问题和思考。"></textarea>
     </div>
     <div id="${id}Preview" class="notes-content markdown-preview" aria-label="Markdown 预览" tabindex="0" hidden></div>
-    <p class="field-help" id="${id}Help">支持标题、加粗、斜体、列表、任务列表、引用、表格、链接、图片和代码块。</p>
+    <p class="field-help" id="${id}Help">公式：行内 $C_t$，独立一行用 $$…$$。图片可粘贴、拖入或点击插入，也支持 ![说明](图片链接)。PNG / JPEG / WebP / GIF，单张不超过 15 MB，保存在当前浏览器。</p>
+    <p class="field-help image-insert-feedback" data-image-feedback role="status" hidden></p>
   </div>`;
 }
 
@@ -173,17 +177,77 @@ function bindNotesEditor(editor) {
   const write = editor.querySelector('[data-markdown-write]');
   const preview = editor.querySelector('.markdown-preview');
   const buttons = editor.querySelectorAll('[data-markdown-mode]');
+  const fileInput = editor.querySelector('[data-image-files]');
+  const imageButton = editor.querySelector('[data-image-insert]');
+  const feedback = editor.querySelector('[data-image-feedback]');
+  const submitButtons = editor.closest('form').querySelectorAll('[type=submit]');
+  let generation = 0;
+  let uploading = false;
   function setMode(mode) {
     const showPreview = mode === 'preview';
     if (showPreview) preview.innerHTML = input.value.trim()
       ? renderNotes(input.value)
       : '<p class="markdown-preview-empty">写下 Markdown 内容后，可以在这里查看排版。</p>';
+    if (showPreview) hydrateNoteImages(preview);
     write.hidden = showPreview;
     preview.hidden = !showPreview;
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.markdownMode === mode)));
   }
+  function setBusy(busy) {
+    uploading = busy;
+    editor.setAttribute('aria-busy', String(busy));
+    imageButton.disabled = busy;
+    submitButtons.forEach(button => { button.disabled = busy; });
+  }
+  async function insertImages(files) {
+    if (!files.length || uploading) return;
+    const ownGeneration = generation;
+    setMode('write');
+    setBusy(true);
+    feedback.textContent = '正在保存图片…';
+    feedback.hidden = false;
+    try {
+      const markdown = [];
+      for (const file of files) markdown.push(await saveImage(file));
+      if (generation !== ownGeneration || !input.isConnected) return;
+      input.setRangeText(`\n\n${markdown.join('\n\n')}\n\n`, input.selectionStart, input.selectionEnd, 'end');
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.focus();
+      feedback.textContent = `已插入 ${files.length} 张图片，可切换预览后保存总结。`;
+    } catch (error) {
+      if (generation === ownGeneration) feedback.textContent = error.message;
+    } finally {
+      if (generation === ownGeneration) setBusy(false);
+    }
+  }
   buttons.forEach(button => button.addEventListener('click', () => setMode(button.dataset.markdownMode)));
-  return () => setMode('write');
+  imageButton.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', () => {
+    const files = [...fileInput.files];
+    fileInput.value = '';
+    insertImages(files);
+  });
+  input.addEventListener('paste', event => {
+    const files = [...(event.clipboardData?.files || [])].filter(file => file.type.startsWith('image/'));
+    if (!files.length) return;
+    event.preventDefault();
+    insertImages(files);
+  });
+  input.addEventListener('dragover', event => {
+    if (event.dataTransfer?.types.includes('Files')) event.preventDefault();
+  });
+  input.addEventListener('drop', event => {
+    const files = [...(event.dataTransfer?.files || [])];
+    if (!files.length) return;
+    event.preventDefault();
+    insertImages(files);
+  });
+  return () => {
+    generation++;
+    setBusy(false);
+    feedback.hidden = true;
+    setMode('write');
+  };
 }
 
 const dialog = document.createElement('dialog');
@@ -289,6 +353,7 @@ function renderDetail() {
         <div class="notes-form-actions"><button type="button" class="text-link dark-text" id="cancelNotes">取消</button><button type="submit" class="button button-dark">保存总结 →</button></div>
       </form>
     </section>`;
+  hydrateNoteImages($('#notesContent'));
   $('#editEntry').addEventListener('click', () => openEntry(papers.find(item => item.id === paper.id)));
   $('#detailStatus').addEventListener('change', event => {
     try { updatePaper(paper.id, { status: event.target.value }); message(`已设为${statusLabel(event.target.value)}。`); }

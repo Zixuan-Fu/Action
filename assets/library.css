@@ -111,6 +111,13 @@
 .notes-content pre{padding:20px;background:#e9ecdf;overflow-x:auto;line-height:1.8;white-space:pre;overflow-wrap:normal}
 .notes-content pre code{padding:0;overflow-wrap:normal}
 .notes-content img{display:block;max-width:100%;height:auto;margin:1.5em auto}
+.notes-image{display:block;max-width:100%;margin:1.5em 0}
+.notes-image img{margin:0 auto}
+.image-feedback{display:block;padding:15px;border:1px dashed #b9c5ac;color:#7a886b;font-size:12px;line-height:1.8}
+.notes-content .katex{font-size:1.08em;overflow-wrap:normal}
+.notes-content .katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.35em 0;margin:1.2em 0}
+.notes-math{max-width:100%;min-width:0}
+.notes-content .katex-error{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--mono);font-size:12px}
 .notes-content hr{border:0;border-top:1px solid var(--line);margin:2em 0}
 .markdown-table-scroll{overflow-x:auto;margin:1.5em 0;border:1px solid #d2dac6}
 .notes-content table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.8}
@@ -125,10 +132,13 @@
 .notes-form textarea:focus{outline:1px solid #98ac7b}
 .notes-form .field-help{margin:10px 0}
 .markdown-editor{min-width:0}
-.markdown-toolbar{display:flex;gap:18px;border-bottom:1px solid #c6d0b7;margin-bottom:16px}
+.markdown-toolbar{display:flex;gap:18px;flex-wrap:wrap;border-bottom:1px solid #c6d0b7;margin-bottom:16px}
 .markdown-toolbar button{font-family:var(--mono);font-size:11px;border:0;border-bottom:2px solid transparent;background:none;color:#929c85;padding:9px 0 11px;cursor:pointer}
 .markdown-toolbar button[aria-pressed=true]{color:#536c41;border-bottom-color:#7c8d61}
 .markdown-toolbar button:focus-visible{outline:2px solid #95a87c;outline-offset:3px}
+.markdown-toolbar [data-image-insert]{margin-left:auto}
+.markdown-toolbar button:disabled{opacity:.5;cursor:wait}
+.image-insert-feedback{color:#637b4b}
 .markdown-preview{min-height:200px;border:1px solid #c6d0b7;padding:22px;background:rgba(246,244,237,.7)}
 .markdown-preview-empty{color:#929c85;font-size:13px}
 .entry-dialog .markdown-editor label{display:block;margin-bottom:9px}
