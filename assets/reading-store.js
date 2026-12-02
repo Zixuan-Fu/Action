@@ -1,6 +1,6 @@
 import { summaryPapers } from './summary-papers.js?v=20261202-simple-tags';
 import { feishuPapers } from './feishu-papers.js?v=20261202-simple-tags';
-import { continualPapers } from './continual-papers.js?v=20261202';
+import { continualPapers } from './continual-papers.js?v=20261202-personal-agent';
 
 export const STORAGE_KEY = 'xing-paper-library';
 export const SUMMARY_IMPORT_KEY = `${STORAGE_KEY}:summary-20261201`;
@@ -13,6 +13,8 @@ export const TAG_MIGRATION_KEY = `${STORAGE_KEY}:tags-20261202`;
 export const TAG_BACKUP_KEY = `${TAG_MIGRATION_KEY}:backup`;
 export const SIMPLE_TAG_MIGRATION_KEY = `${STORAGE_KEY}:simple-tags-20261202`;
 export const SIMPLE_TAG_BACKUP_KEY = `${SIMPLE_TAG_MIGRATION_KEY}:backup`;
+export const PERSONAL_AGENT_TAG_MIGRATION_KEY = `${STORAGE_KEY}:personal-agent-tags-20261202`;
+export const PERSONAL_AGENT_TAG_BACKUP_KEY = `${PERSONAL_AGENT_TAG_MIGRATION_KEY}:backup`;
 
 export const summaryTagVocabulary = [
   'summary', 'sft', 'rl', 'training-free', 'memory', 'coding',
@@ -257,6 +259,29 @@ export function simplifyPaperTags(storage) {
 
 export function savePapers(storage, papers) {
   storage.setItem(STORAGE_KEY, JSON.stringify(papers.map(paper => ({ ...paper, tags: paperTags(paper) }))));
+}
+
+// Apply the reviewed topic tags even when this collection was imported earlier.
+// Match by paper identity so shared entries and renamed user copies also receive them.
+export function migratePersonalAgentTags(storage) {
+  if (storage.getItem(PERSONAL_AGENT_TAG_MIGRATION_KEY) === 'complete') return;
+  const raw = storage.getItem(STORAGE_KEY);
+  const existing = raw === null ? defaultPapers : JSON.parse(raw);
+  normalizePapers(existing);
+  const tagsByKey = new Map();
+  for (const paper of continualPapers) {
+    const tags = paper.tags.filter(tag => ['personal-agent', 'personal-agent-related'].includes(tag));
+    if (tags.length) for (const key of paperKeys(paper)) tagsByKey.set(key, tags);
+  }
+  const updated = existing.map(paper => {
+    const tags = paperKeys(paper).flatMap(key => tagsByKey.get(key) || []);
+    return tags.length ? { ...paper, tags: normalizeTags([...normalizeTags(paper.tags), ...tags]) } : paper;
+  });
+  if (raw !== null && storage.getItem(PERSONAL_AGENT_TAG_BACKUP_KEY) === null) {
+    storage.setItem(PERSONAL_AGENT_TAG_BACKUP_KEY, raw);
+  }
+  savePapers(storage, updated);
+  storage.setItem(PERSONAL_AGENT_TAG_MIGRATION_KEY, 'complete');
 }
 
 export const isPaperDeleted = paper => typeof paper.deletedAt === 'string' && !!paper.deletedAt;

@@ -2,8 +2,8 @@ import {
   STORAGE_KEY, categories, statuses, defaultPapers, categoryLabel, statusLabel, tagKey,
   normalizeTags, normalizePapers, loadPapers, savePapers, filterPapers, collectTags, sourceInfo,
   importSummaryPapers, importFeishuPapers, migratePaperTags, simplifyPaperTags,
-  importContinualPapers, paperCategories, isPaperDeleted, trashPaper, restorePaper,
-} from './reading-store.js?v=20261202-continual';
+  importContinualPapers, migratePersonalAgentTags, paperCategories, isPaperDeleted, trashPaper, restorePaper,
+} from './reading-store.js?v=20261202-personal-agent';
 import { escapeHtml as esc, renderNotes } from './reading-markdown.js?v=20261202-math-spaces';
 import { saveImage, hydrateNoteImages } from './reading-images.js?v=20261202-media';
 
@@ -35,6 +35,7 @@ try {
   migratePaperTags(localStorage);
   simplifyPaperTags(localStorage);
   importContinualPapers(localStorage);
+  migratePersonalAgentTags(localStorage);
   papers = loadPapers(localStorage);
 } catch {
   papers = normalizePapers(defaultPapers);

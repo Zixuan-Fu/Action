@@ -40,6 +40,8 @@ Markdown 使用随网站发布的 Marked 解析器，公式使用本地 KaTeX �
 
 ### continual learning 专题
 
+Personal Agent 主题核验：15 篇论文中 3 篇明确涉及，标记 `personal-agent`；另有 2 篇通用记忆／技能研究标记 `personal-agent-related`。1 篇调研导读不计入论文数。依据、统计口径与浏览器标签升级说明见 [Personal Agent 标签](docs/personal-agent-tags.md)。
+
 2026-12-02 的持续学习调研收录 1 篇调研导读与 15 篇论文，覆盖经典 CL、预训练模型、LLM／VLM、测试时适应、Agent 记忆与技能、机器人及评测。导读与来源核验清单见 [持续学习调研](docs/continual-learning.md)，数据位于 `assets/continual-papers.js`。条目附少量通用标签、可搜索关键词和 P0/P1/P2 阅读优先级，默认待读。调研导读明确标注 AI 辅助整理；单篇论文的个人阅读笔记留空。
 
 列表与详情页会自动一次性导入。现有 LongMemEval 复用于两个专题，通过附加 `collections` 关联出现于 continual learning，保留原 Summary 分类与笔记，不创建重复论文。所有专题的计数、筛选和搜索都识别这类关联，“全部文章”仍按唯一条目计数。标准初始库新增 15 条，专题可见共 16 条；已删除论文不重新显示。

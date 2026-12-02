@@ -241,7 +241,8 @@ export const continualPapers = [
     "category": "continual-learning",
     "tags": [
       "survey",
-      "memory"
+      "memory",
+      "personal-agent"
     ],
     "status": "queued",
     "notes": "",
@@ -413,7 +414,8 @@ export const continualPapers = [
     "category": "continual-learning",
     "tags": [
       "benchmark",
-      "memory"
+      "memory",
+      "personal-agent"
     ],
     "status": "queued",
     "notes": "",
@@ -449,7 +451,8 @@ export const continualPapers = [
     "category": "continual-learning",
     "tags": [
       "benchmark",
-      "memory"
+      "memory",
+      "personal-agent"
     ],
     "status": "queued",
     "notes": "",
@@ -487,7 +490,8 @@ export const continualPapers = [
     "category": "continual-learning",
     "tags": [
       "benchmark",
-      "memory"
+      "memory",
+      "personal-agent-related"
     ],
     "status": "queued",
     "notes": "",
@@ -521,7 +525,8 @@ export const continualPapers = [
     "category": "continual-learning",
     "tags": [
       "benchmark",
-      "memory"
+      "memory",
+      "personal-agent-related"
     ],
     "status": "queued",
     "notes": "",
