@@ -3,7 +3,7 @@ import {
   normalizeTags, normalizePapers, loadPapers, savePapers, filterPapers, collectTags, sourceInfo,
   importSummaryPapers, importFeishuPapers, migratePaperTags, simplifyPaperTags,
 } from './reading-store.js?v=20261202-simple-tags';
-import { escapeHtml as esc, renderNotes } from './reading-markdown.js?v=20261202-media';
+import { escapeHtml as esc, renderNotes } from './reading-markdown.js?v=20261202-math-spaces';
 import { saveImage, hydrateNoteImages } from './reading-images.js?v=20261202-media';
 
 const $ = selector => document.querySelector(selector);

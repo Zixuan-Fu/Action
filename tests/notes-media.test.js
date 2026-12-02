@@ -40,6 +40,33 @@ test('math cooperates with Markdown emphasis, lists, quotes, tables and code', (
   assert.doesNotMatch(renderNotes('$5 and $10'), /class="katex"/);
 });
 
+test('inline formulas allow surrounding spaces, including the reported nested-list equation', () => {
+  const formula = String.raw`S_{t-2}=(s_{x_1,y_1},s_{x_2,y_2}\ldots,s_{x_m,y_m})`;
+  for (const source of [`$${formula} $`, `$ ${formula}$`, `$ ${formula} $`, `$\t${formula}\t$`]) {
+    const html = renderNotes(source);
+    assert.equal((html.match(/class="katex"/g) || []).length, 1, source);
+    assert.match(html, /<annotation encoding="application\/x-tex">S_\{t-2\}=/);
+    assert.doesNotMatch(html, /katex-error/);
+  }
+  const nested = renderNotes(`- 多尺度状态摘要 $S_{t-2}$：\n  - $${formula} $\n    - $m$：当前摘要块的数量`);
+  assert.equal((nested.match(/class="katex"/g) || []).length, 3);
+  assert.equal((nested.match(/<ul>/g) || []).length, 3);
+  assert.doesNotMatch(nested, /katex-error/);
+  assert.match(renderNotes('前文$ C_t $后文'), /class="katex"/);
+  const pricesAndFormula = renderNotes('费用 $5 和 $10，公式 $ C_t $。');
+  assert.equal((pricesAndFormula.match(/class="katex"/g) || []).length, 1);
+  assert.match(pricesAndFormula, /费用 \$5 和 \$10，公式/);
+  const englishPrices = renderNotes('Cost $5 and $10; math $ x $');
+  assert.equal((englishPrices.match(/class="katex"/g) || []).length, 1);
+  assert.match(englishPrices, /Cost \$5 and \$10; math/);
+  assert.match(englishPrices, /<annotation encoding="application\/x-tex">x<\/annotation>/);
+  assert.match(renderNotes('$ 10 \\text{元} $'), /class="katex"/);
+  for (const literal of ['$5 and $10', String.raw`\$5 和 \$10`, '$   $', '$x\ny$']) {
+    assert.doesNotMatch(renderNotes(literal), /class="katex"/);
+  }
+  assert.match(renderNotes('`$ x $`'), /<code>\$ x \$<\/code>/);
+});
+
 test('invalid math stays readable and TeX cannot introduce active links or HTML', () => {
   const invalid = renderNotes(String.raw`前文 $\frac{1}{$ 后文`);
   assert.match(invalid, /katex-error/);

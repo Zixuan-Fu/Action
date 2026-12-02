@@ -26,7 +26,7 @@ function mathToken(source, block = false) {
     : [['$$', '$$'], ['\\[', '\\]'], ['\\(', '\\)'], ['$', '$']];
   for (const [open, close] of delimiters) {
     if (!text.startsWith(open)) continue;
-    if (open === '$' && (text.startsWith('$$') || /\s/.test(text[1] || ''))) return;
+    if (open === '$' && text.startsWith('$$')) return;
     let end = text.indexOf(close, open.length);
     while (end !== -1) {
       const slashes = text.slice(0, end).match(/\\+$/)?.[0].length || 0;
@@ -35,7 +35,17 @@ function mathToken(source, block = false) {
     }
     if (end === -1) return;
     const formula = text.slice(open.length, end);
-    if (!formula.trim() || (open === '$' && (/\n|\s$/.test(formula) || /\d/.test(text[end + 1] || '')))) return;
+    if (!formula.trim()) return;
+    if (open === '$') {
+      // Allow padding in pasted formulas without treating amounts followed
+      // by prose ("$10，公式 $ C_t $") as the start of a formula.
+      const after = text[end + 1] || '';
+      const padded = /^\s|\s$/.test(formula);
+      const priceWithProse = padded && /^\s*\d/.test(formula)
+        && /\p{Script=Han}|[A-Za-z]{2,}/u.test(formula)
+        && !/[\\_^{}=+*\/<>()\[\]-]/.test(formula);
+      if (/\n/.test(formula) || /\d/.test(after) || priceWithProse) return;
+    }
     let length = indent + end + close.length;
     if (block) {
       const tail = source.slice(length).match(/^[\t ]*(?:\n|$)/);
