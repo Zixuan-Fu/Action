@@ -233,9 +233,35 @@ export function savePapers(storage, papers) {
   storage.setItem(STORAGE_KEY, JSON.stringify(papers.map(paper => ({ ...paper, tags: paperTags(paper) }))));
 }
 
+export const isPaperDeleted = paper => typeof paper.deletedAt === 'string' && !!paper.deletedAt;
+
+function changePaperDeletion(storage, id, deleted) {
+  const latest = loadPapers(storage);
+  const paper = latest.find(item => item.id === id);
+  if (!paper) throw new Error('这篇论文已不在当前浏览器的记录中，请刷新后重试。');
+  if (isPaperDeleted(paper) === deleted) {
+    throw new Error(deleted ? '这篇论文已经删除。' : '这篇论文已经恢复，无需重复操作。');
+  }
+  const updated = latest.map(item => {
+    if (item.id !== id) return item;
+    if (deleted) return { ...item, deletedAt: new Date().toISOString() };
+    const { deletedAt, ...restored } = item;
+    return restored;
+  });
+  // Keep the record and its deletion marker in the same atomic storage write.
+  // Imports still see its identity, and restoring preserves IDs, order and notes.
+  try { savePapers(storage, updated); }
+  catch { throw new Error('操作未能保存，请检查浏览器储存空间后重试。原有记录没有改变。'); }
+  return updated;
+}
+
+export const trashPaper = (storage, id) => changePaperDeletion(storage, id, true);
+export const restorePaper = (storage, id) => changePaperDeletion(storage, id, false);
+
 export function filterPapers(papers, { category = 'all', status = 'all', query = '', tags = [] } = {}) {
   const words = query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
   return papers.filter(paper => {
+    if (isPaperDeleted(paper)) return false;
     if (category !== 'all' && paper.category !== category) return false;
     if (status !== 'all' && paper.status !== status) return false;
     const ownTags = paper.tags.map(tagKey);
@@ -251,6 +277,7 @@ export function filterPapers(papers, { category = 'all', status = 'all', query =
 export function collectTags(papers) {
   const result = new Map();
   for (const paper of papers) {
+    if (isPaperDeleted(paper)) continue;
     for (const tag of paper.tags) {
       const key = tagKey(tag);
       const current = result.get(key) || { tag, count: 0 };

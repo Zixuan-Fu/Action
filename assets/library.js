@@ -2,7 +2,8 @@ import {
   STORAGE_KEY, categories, statuses, defaultPapers, categoryLabel, statusLabel, tagKey,
   normalizeTags, normalizePapers, loadPapers, savePapers, filterPapers, collectTags, sourceInfo,
   importSummaryPapers, importFeishuPapers, migratePaperTags, simplifyPaperTags,
-} from './reading-store.js?v=20261202-simple-tags';
+  isPaperDeleted, trashPaper, restorePaper,
+} from './reading-store.js?v=20261202-delete';
 import { escapeHtml as esc, renderNotes } from './reading-markdown.js?v=20261202-math-spaces';
 import { saveImage, hydrateNoteImages } from './reading-images.js?v=20261202-media';
 
@@ -12,9 +13,20 @@ const detail = $('#paperDetail');
 let papers = [];
 let readOnly = false;
 
-function message(text) {
-  $('#libraryMessage').textContent = text;
-  $('#libraryMessage').hidden = !text;
+function message(text, action) {
+  const area = $('#libraryMessage');
+  area.textContent = text;
+  area.hidden = !text;
+  if (action) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'message-action';
+    button.dataset.undoPaper = action.id;
+    button.textContent = action.label;
+    button.addEventListener('click', action.run);
+    area.append(button);
+    button.focus();
+  }
 }
 
 try {
@@ -34,7 +46,7 @@ function updatePaper(id, changes) {
   const latest = loadPapers(localStorage);
   let updated;
   if (id) {
-    if (!latest.some(paper => paper.id === id)) throw new Error('这篇文章已不在阅读库中，请刷新后重试。');
+    if (!latest.some(paper => paper.id === id && !isPaperDeleted(paper))) throw new Error('这篇文章已删除或不在阅读库中，请刷新后重试。');
     updated = latest.map(paper => paper.id === id ? { ...paper, ...changes } : paper);
   } else {
     updated = [{ ...changes, id: crypto.randomUUID() }, ...latest];
@@ -90,6 +102,7 @@ function paperMeta(paper) {
 }
 
 function renderLibrary() {
+  const active = papers.filter(paper => !isPaperDeleted(paper));
   const isQueue = view.category === 'all' && view.status === 'queued';
   const scope = filterPapers(papers, { category: view.category, status: view.status });
   const visible = filterPapers(papers, view);
@@ -100,8 +113,9 @@ function renderLibrary() {
   $('#statusFilter').value = view.status;
   document.querySelectorAll('[data-count]').forEach(node => {
     const key = node.dataset.count;
-    node.textContent = key === 'all' ? papers.length : papers.filter(paper => key === 'queued' ? paper.status === key : paper.category === key).length;
+    node.textContent = key === 'all' ? active.length : active.filter(paper => key === 'queued' ? paper.status === key : paper.category === key).length;
   });
+  $('#trashCount').textContent = papers.length - active.length;
   document.querySelectorAll('.category-nav [data-category]').forEach(button => {
     const active = button.dataset.category === view.category && !isQueue;
     button.classList.toggle('active', active);
@@ -132,6 +146,7 @@ function renderLibrary() {
       <div class="paper-card-actions">
         <span class="paper-status ${paper.status}"><i aria-hidden="true"></i>${esc(statusLabel(paper.status))}</span>
         <button class="entry-edit" type="button" data-edit="${esc(paper.id)}" aria-label="编辑 ${esc(paper.title)}" ${readOnly ? 'disabled' : ''}>编辑</button>
+        <button class="entry-delete" type="button" data-delete="${esc(paper.id)}" aria-label="删除 ${esc(paper.title)}" ${readOnly ? 'disabled' : ''}>删除</button>
       </div>
     </article>`).join('') : `<div class="reading-empty"><span aria-hidden="true">○</span><h3>${scope.length ? '没有匹配的文章' : '这里还留着空白'}</h3><p>${scope.length ? '试试其他关键词，或减少几个 tag。' : isQueue ? '把想读的文章设为“待读”，它们就会出现在这里。' : '把下一篇想读的文章放进这个分类。'}</p>${scope.length ? '<button type="button" class="clear-filters" data-clear>清除搜索和 tag</button>' : ''}</div>`;
   history.replaceState(null, '', `reading-paper.html${viewParams(view).size ? '?' + viewParams(view) : ''}`);
@@ -271,7 +286,7 @@ dialog.innerHTML = `
     <p class="field-help">多个 tag 用逗号分隔，一篇文章可以有多个 tag。</p>
     ${notesEditor('entryNotesInput', 6, '我的总结')}
     <p class="form-error" role="status" hidden></p>
-    <div class="modal-actions"><button class="text-link dark-text" type="button" data-cancel>取消</button><button class="button button-dark" type="submit">保存文章 →</button></div>
+    <div class="modal-actions"><button class="entry-delete modal-delete" type="button" data-delete-entry hidden>删除论文</button><button class="text-link dark-text" type="button" data-cancel>取消</button><button class="button button-dark" type="submit">保存文章 →</button></div>
   </form>`;
 document.body.append(dialog);
 const form = dialog.querySelector('form');
@@ -284,7 +299,7 @@ function updateSourcePreview() {
 }
 
 function openEntry(paper = null) {
-  if (readOnly) return;
+  if (readOnly || (paper && isPaperDeleted(paper))) return;
   editingId = paper?.id || null;
   form.reset();
   const initial = paper || { category: view.category === 'all' ? 'frontier' : view.category, status: 'queued' };
@@ -295,12 +310,14 @@ function openEntry(paper = null) {
   resetEntryNotesEditor();
   dialog.querySelector('#modalTitle').textContent = paper ? '编辑文章' : '添加文章';
   dialog.querySelector('.form-error').hidden = true;
+  dialog.querySelector('[data-delete-entry]').hidden = !paper;
   updateSourcePreview();
   dialog.showModal();
 }
 
 dialog.querySelector('.modal-close').addEventListener('click', () => dialog.close());
 dialog.querySelector('[data-cancel]').addEventListener('click', () => dialog.close());
+dialog.querySelector('[data-delete-entry]').addEventListener('click', () => openDelete(editingId));
 form.elements.url.addEventListener('input', updateSourcePreview);
 form.elements.sourceName.addEventListener('input', updateSourcePreview);
 form.addEventListener('submit', event => {
@@ -326,19 +343,125 @@ form.addEventListener('submit', event => {
   }
 });
 
+const deleteDialog = document.createElement('dialog');
+deleteDialog.className = 'modal entry-dialog delete-dialog';
+deleteDialog.setAttribute('role', 'alertdialog');
+deleteDialog.setAttribute('aria-labelledby', 'deleteTitle');
+deleteDialog.setAttribute('aria-describedby', 'deleteDescription deletePaperTitle deleteDraftWarning');
+deleteDialog.innerHTML = `
+  <h2 id="deleteTitle">删除这篇论文？</h2>
+  <p class="delete-paper-title" id="deletePaperTitle"></p>
+  <p class="delete-description" id="deleteDescription">论文将移入“最近删除”，可随时恢复。已保存的总结和图片会一起保留。</p>
+  <p class="delete-description" id="deleteDraftWarning" hidden>尚未保存的修改不会保留。</p>
+  <p class="form-error" role="status" hidden></p>
+  <div class="modal-actions"><button class="text-link dark-text" type="button" data-cancel-delete autofocus>取消</button><button class="button button-danger" type="button" data-confirm-delete>确认删除</button></div>`;
+document.body.append(deleteDialog);
+let pendingDeleteId = null;
+
+function openDelete(id) {
+  if (readOnly) return;
+  try {
+    const paper = loadPapers(localStorage).find(item => item.id === id && !isPaperDeleted(item));
+    if (!paper) throw new Error('这篇论文已删除或不在阅读库中，请刷新后重试。');
+    pendingDeleteId = id;
+    deleteDialog.querySelector('#deletePaperTitle').textContent = paper.title;
+    deleteDialog.querySelector('#deleteDraftWarning').hidden = !dialog.open;
+    deleteDialog.querySelector('.form-error').hidden = true;
+    deleteDialog.showModal();
+  } catch (error) {
+    if (dialog.open) {
+      const feedback = dialog.querySelector('.form-error');
+      feedback.textContent = error.message;
+      feedback.hidden = false;
+    } else message(error.message);
+  }
+}
+
+function refreshPaperView() {
+  if (library) renderLibrary(); else renderDetail();
+  if (trashDialog.open) renderTrash();
+}
+
+function restoreDeletedPaper(id) {
+  if (readOnly) return;
+  try {
+    papers = restorePaper(localStorage, id);
+    const paper = papers.find(item => item.id === id);
+    refreshPaperView();
+    if (trashDialog.open) (trashDialog.querySelector('[data-restore]') || trashDialog.querySelector('.modal-close')).focus();
+    message(`已恢复《${paper.title}》。`);
+  } catch (error) {
+    if (trashDialog.open) {
+      const feedback = trashDialog.querySelector('.form-error');
+      feedback.textContent = error.message;
+      feedback.hidden = false;
+    } else message(error.message);
+  }
+}
+
+deleteDialog.querySelector('[data-cancel-delete]').addEventListener('click', () => deleteDialog.close());
+deleteDialog.addEventListener('close', () => { pendingDeleteId = null; });
+deleteDialog.querySelector('[data-confirm-delete]').addEventListener('click', () => {
+  if (readOnly || !pendingDeleteId) return;
+  try {
+    const id = pendingDeleteId;
+    papers = trashPaper(localStorage, id);
+    const paper = papers.find(item => item.id === id);
+    deleteDialog.close();
+    if (dialog.open) { resetEntryNotesEditor(); dialog.close(); }
+    refreshPaperView();
+    message(`已删除《${paper.title}》。`, library ? { id, label: '撤销删除', run: () => restoreDeletedPaper(id) } : null);
+  } catch (error) {
+    const feedback = deleteDialog.querySelector('.form-error');
+    feedback.textContent = error.message;
+    feedback.hidden = false;
+  }
+});
+
+const trashDialog = document.createElement('dialog');
+trashDialog.className = 'modal entry-dialog trash-dialog';
+trashDialog.setAttribute('aria-labelledby', 'trashTitle');
+trashDialog.innerHTML = `
+  <button class="modal-close" type="button" aria-label="关闭最近删除">×</button>
+  <h2 id="trashTitle">最近删除</h2>
+  <p class="delete-description">恢复后，论文会回到原分类，总结、图片和阅读状态也会保留。</p>
+  <p class="form-error" role="status" hidden></p>
+  <div class="trash-list"></div>`;
+document.body.append(trashDialog);
+trashDialog.querySelector('.modal-close').addEventListener('click', () => trashDialog.close());
+trashDialog.addEventListener('click', event => {
+  const button = event.target.closest('[data-restore]');
+  if (button) restoreDeletedPaper(button.dataset.restore);
+});
+
+function renderTrash() {
+  trashDialog.querySelector('.form-error').hidden = true;
+  const deleted = papers.filter(isPaperDeleted).sort((a, b) => b.deletedAt.localeCompare(a.deletedAt));
+  trashDialog.querySelector('.trash-list').innerHTML = deleted.length ? `<ul>${deleted.map(paper => `
+    <li><div><h3>${esc(paper.title)}</h3><p>${esc(categoryLabel(paper.category))} · ${esc(statusLabel(paper.status))}</p></div><button type="button" class="trash-restore" data-restore="${esc(paper.id)}" aria-label="恢复 ${esc(paper.title)}" ${readOnly ? 'disabled' : ''}>恢复</button></li>`).join('')}</ul>`
+    : '<p class="trash-empty">还没有已删除的论文。</p>';
+}
+
 function renderDetail() {
   const params = new URLSearchParams(location.search);
   const paper = papers.find(item => item.id === params.get('id'));
   const from = viewParams(readView(params.get('from') || '')).toString();
   $('#backToLibrary').href = `reading-paper.html${from ? '?' + from : ''}`;
   if (!paper) {
-    detail.innerHTML = '<div class="reading-empty"><h1>未找到这篇文章</h1><p>这篇内容可能还未在当前浏览器中保存。</p><a href="reading-paper.html">返回论文库 →</a></div>';
+    document.title = '未找到文章 · 阅读总结';
+    detail.innerHTML = `<div class="reading-empty"><h1>未找到这篇文章</h1><p>这篇内容可能还未在当前浏览器中保存。</p><a href="${esc($('#backToLibrary').getAttribute('href'))}">返回论文库 →</a></div>`;
+    return;
+  }
+  if (isPaperDeleted(paper)) {
+    document.title = `已删除 · ${paper.title}`;
+    detail.innerHTML = `<div class="reading-empty deleted-paper"><h1>这篇论文已删除</h1><p>${esc(paper.title)}</p><p>可以恢复这篇论文，继续查看原来的总结。</p><div class="deleted-paper-actions"><button type="button" class="button button-dark" id="restoreDeletedPaper" ${readOnly ? 'disabled' : ''}>恢复论文</button><a href="${esc($('#backToLibrary').getAttribute('href'))}">返回论文库 →</a></div></div>`;
+    $('#restoreDeletedPaper').addEventListener('click', () => restoreDeletedPaper(paper.id));
     return;
   }
   document.title = `${paper.title} · 阅读总结`;
   detail.innerHTML = `
     <header class="paper-detail-header">
-      <div class="detail-topline"><a class="paper-category" href="reading-paper.html?category=${paper.category}">${esc(categoryLabel(paper.category))}</a><button type="button" id="editEntry" class="entry-edit" ${readOnly ? 'disabled' : ''}>编辑文章信息</button></div>
+      <div class="detail-topline"><a class="paper-category" href="reading-paper.html?category=${paper.category}">${esc(categoryLabel(paper.category))}</a><div class="detail-entry-actions"><button type="button" id="editEntry" class="entry-edit" ${readOnly ? 'disabled' : ''}>编辑文章信息</button><button type="button" id="deleteEntry" class="entry-delete" ${readOnly ? 'disabled' : ''}>删除论文</button></div></div>
       <h1>${esc(paper.title)}</h1>
       <p class="detail-meta">${esc(paperMeta(paper))}</p>
       <div class="detail-source-row">${sourceLink(paper)}<label class="status-filter">阅读状态<select id="detailStatus" ${readOnly ? 'disabled' : ''}>${statuses.map(item => `<option value="${item.id}" ${paper.status === item.id ? 'selected' : ''}>${item.label}</option>`).join('')}</select></label></div>
@@ -355,6 +478,7 @@ function renderDetail() {
     </section>`;
   hydrateNoteImages($('#notesContent'));
   $('#editEntry').addEventListener('click', () => openEntry(papers.find(item => item.id === paper.id)));
+  $('#deleteEntry').addEventListener('click', () => openDelete(paper.id));
   $('#detailStatus').addEventListener('change', event => {
     try { updatePaper(paper.id, { status: event.target.value }); message(`已设为${statusLabel(event.target.value)}。`); }
     catch (error) { event.target.value = papers.find(item => item.id === paper.id).status; message(error.message); }
@@ -366,6 +490,7 @@ function renderDetail() {
     $('#notesForm').hidden = false;
     $('#editNotes').hidden = true;
     $('#editEntry').disabled = true;
+    $('#deleteEntry').disabled = true;
     $('#notesInput').focus();
   });
   $('#cancelNotes').addEventListener('click', renderDetail);
@@ -393,20 +518,28 @@ if (library) {
   $('#searchInput').addEventListener('input', event => { view.query = event.target.value; renderLibrary(); });
   $('#statusFilter').addEventListener('change', event => { view.status = event.target.value; view.tags = []; renderLibrary(); });
   $('#clearFilters').addEventListener('click', clearFilters);
+  $('#openTrash').addEventListener('click', () => { renderTrash(); trashDialog.showModal(); });
   library.addEventListener('click', event => {
     const tag = event.target.closest('[data-tag]');
     const edit = event.target.closest('[data-edit]');
+    const remove = event.target.closest('[data-delete]');
     if (tag) toggleTag(tag.dataset.tag);
     if (edit) openEntry(papers.find(paper => paper.id === edit.dataset.edit));
+    if (remove) openDelete(remove.dataset.delete);
     if (event.target.closest('[data-clear]')) clearFilters();
   });
   renderLibrary();
 } else if (detail) renderDetail();
 
 window.addEventListener('storage', event => {
-  if (event.key !== STORAGE_KEY) return;
+  if (event.key !== STORAGE_KEY && event.key !== null) return;
   try { papers = loadPapers(localStorage); }
   catch { message('另一个页面的记录未能读取，请刷新后重试。'); return; }
+  const undo = $('#libraryMessage [data-undo-paper]');
+  if (undo && !papers.some(paper => paper.id === undo.dataset.undoPaper && isPaperDeleted(paper))) {
+    message('论文已在另一个页面恢复。');
+  }
   if (library) renderLibrary();
-  if (detail && $('#notesForm')?.hidden && !dialog.open) renderDetail();
+  if (detail && (!$('#notesForm') || $('#notesForm').hidden) && !dialog.open && !deleteDialog.open) renderDetail();
+  if (trashDialog.open) renderTrash();
 });
