@@ -1,11 +1,14 @@
 import { summaryPapers } from './summary-papers.js?v=20261202-simple-tags';
 import { feishuPapers } from './feishu-papers.js?v=20261202-simple-tags';
+import { continualPapers } from './continual-papers.js?v=20261202';
 
 export const STORAGE_KEY = 'xing-paper-library';
 export const SUMMARY_IMPORT_KEY = `${STORAGE_KEY}:summary-20261201`;
 export const SUMMARY_BACKUP_KEY = `${SUMMARY_IMPORT_KEY}:backup`;
 export const FEISHU_IMPORT_KEY = `${STORAGE_KEY}:feishu-20261201`;
 export const FEISHU_BACKUP_KEY = `${FEISHU_IMPORT_KEY}:backup`;
+export const CONTINUAL_IMPORT_KEY = `${STORAGE_KEY}:continual-20261202`;
+export const CONTINUAL_BACKUP_KEY = `${CONTINUAL_IMPORT_KEY}:backup`;
 export const TAG_MIGRATION_KEY = `${STORAGE_KEY}:tags-20261202`;
 export const TAG_BACKUP_KEY = `${TAG_MIGRATION_KEY}:backup`;
 export const SIMPLE_TAG_MIGRATION_KEY = `${STORAGE_KEY}:simple-tags-20261202`;
@@ -22,6 +25,7 @@ export const categories = [
   { id: 'infra', label: 'infra' },
   { id: 'rsi', label: 'RSI' },
   { id: 'summary', label: 'Summary' },
+  { id: 'continual-learning', label: 'continual learning' },
 ];
 
 export const statuses = [
@@ -55,6 +59,11 @@ export const defaultPapers = [
 export const categoryLabel = id => categories.find(item => item.id === id)?.label || '前沿模型';
 export const statusLabel = id => statuses.find(item => item.id === id)?.label || '待读';
 export const tagKey = tag => String(tag).trim().toLocaleLowerCase();
+
+export function paperCategories(paper) {
+  return [...new Set([paper.category, ...(Array.isArray(paper.collections) ? paper.collections : [])])]
+    .filter(id => categories.some(item => item.id === id));
+}
 
 export function normalizeTags(value) {
   const tags = Array.isArray(value) ? value : String(value || '').split(/[,，;；\n]/);
@@ -154,10 +163,23 @@ export function mergeFeishuPapers(existing) {
   return mergePaperCollection(existing, feishuPapers);
 }
 
-function importPaperCollection(storage, incoming, importKey, backupKey) {
+export function mergeContinualPapers(existing) {
+  const curatedKeys = new Set(continualPapers.flatMap(paperKeys));
+  return mergePaperCollection(existing, continualPapers).map(paper => {
+    if (paper.category === 'continual-learning' || !paperKeys(paper).some(key => curatedKeys.has(key))) {
+      return paper;
+    }
+    // Cross-list an existing paper without moving it or replacing personal data.
+    return { ...paper, collections: [...new Set([
+      ...(Array.isArray(paper.collections) ? paper.collections : []), 'continual-learning',
+    ])] };
+  });
+}
+
+function importPaperCollection(storage, incoming, importKey, backupKey, merge = existing => mergePaperCollection(existing, incoming)) {
   if (storage.getItem(importKey) === 'complete') return;
   const raw = storage.getItem(STORAGE_KEY);
-  const merged = mergePaperCollection(raw === null ? defaultPapers : JSON.parse(raw), incoming);
+  const merged = merge(raw === null ? defaultPapers : JSON.parse(raw));
   if (raw !== null && storage.getItem(backupKey) === null) {
     storage.setItem(backupKey, raw);
   }
@@ -172,6 +194,10 @@ export function importSummaryPapers(storage) {
 
 export function importFeishuPapers(storage) {
   importPaperCollection(storage, feishuPapers, FEISHU_IMPORT_KEY, FEISHU_BACKUP_KEY);
+}
+
+export function importContinualPapers(storage) {
+  importPaperCollection(storage, continualPapers, CONTINUAL_IMPORT_KEY, CONTINUAL_BACKUP_KEY, mergeContinualPapers);
 }
 
 export function migratePaperTags(storage) {
@@ -262,12 +288,12 @@ export function filterPapers(papers, { category = 'all', status = 'all', query =
   const words = query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
   return papers.filter(paper => {
     if (isPaperDeleted(paper)) return false;
-    if (category !== 'all' && paper.category !== category) return false;
+    if (category !== 'all' && !paperCategories(paper).includes(category)) return false;
     if (status !== 'all' && paper.status !== status) return false;
     const ownTags = paper.tags.map(tagKey);
     if (!tags.every(tag => ownTags.includes(tagKey(tag)))) return false;
     const text = [paper.title, paper.meta, paper.summary, paper.notes, paper.sourceName,
-      paper.url, categoryLabel(paper.category), ...paper.tags,
+      paper.url, ...paperCategories(paper).map(categoryLabel), ...paper.tags,
       paper.priority, ...(Array.isArray(paper.keywords) ? paper.keywords : []),
       ...(Array.isArray(paper.aliases) ? paper.aliases : [])].join(' ').toLocaleLowerCase();
     return words.every(word => text.includes(word));

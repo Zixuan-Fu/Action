@@ -2,8 +2,8 @@ import {
   STORAGE_KEY, categories, statuses, defaultPapers, categoryLabel, statusLabel, tagKey,
   normalizeTags, normalizePapers, loadPapers, savePapers, filterPapers, collectTags, sourceInfo,
   importSummaryPapers, importFeishuPapers, migratePaperTags, simplifyPaperTags,
-  isPaperDeleted, trashPaper, restorePaper,
-} from './reading-store.js?v=20261202-delete';
+  importContinualPapers, paperCategories, isPaperDeleted, trashPaper, restorePaper,
+} from './reading-store.js?v=20261202-continual';
 import { escapeHtml as esc, renderNotes } from './reading-markdown.js?v=20261202-math-spaces';
 import { saveImage, hydrateNoteImages } from './reading-images.js?v=20261202-media';
 
@@ -34,6 +34,7 @@ try {
   importFeishuPapers(localStorage);
   migratePaperTags(localStorage);
   simplifyPaperTags(localStorage);
+  importContinualPapers(localStorage);
   papers = loadPapers(localStorage);
 } catch {
   papers = normalizePapers(defaultPapers);
@@ -91,6 +92,7 @@ function sourceLink(paper) {
 }
 
 function excerpt(paper) {
+  if (paper.dateType === 'research-note' && paper.summary) return paper.summary;
   return paper.notes.trim()
     ? paper.notes.replace(/[#*>`\[\]]/g, '').replace(/\s+/g, ' ').trim().slice(0, 150)
     : paper.summary;
@@ -106,6 +108,9 @@ function renderLibrary() {
   const isQueue = view.category === 'all' && view.status === 'queued';
   const scope = filterPapers(papers, { category: view.category, status: view.status });
   const visible = filterPapers(papers, view);
+  if (view.category === 'continual-learning') {
+    visible.sort((a, b) => Number(b.dateType === 'research-note') - Number(a.dateType === 'research-note'));
+  }
   const name = view.category === 'all' ? '全部文章' : categoryLabel(view.category);
   $('#collectionTitle').textContent = isQueue ? '待读列表' : name + (view.status === 'all' ? '' : ` · ${statusLabel(view.status)}`);
   $('#resultCount').textContent = `${visible.length} / ${scope.length} 篇`;
@@ -113,7 +118,7 @@ function renderLibrary() {
   $('#statusFilter').value = view.status;
   document.querySelectorAll('[data-count]').forEach(node => {
     const key = node.dataset.count;
-    node.textContent = key === 'all' ? active.length : active.filter(paper => key === 'queued' ? paper.status === key : paper.category === key).length;
+    node.textContent = key === 'all' ? active.length : active.filter(paper => key === 'queued' ? paper.status === key : paperCategories(paper).includes(key)).length;
   });
   $('#trashCount').textContent = papers.length - active.length;
   document.querySelectorAll('.category-nav [data-category]').forEach(button => {
@@ -136,7 +141,7 @@ function renderLibrary() {
   $('#paperList').innerHTML = visible.length ? visible.map(paper => `
     <article class="paper-card">
       <div class="paper-card-body">
-        <span class="paper-category">${esc(categoryLabel(paper.category))}</span>
+        <span class="paper-category">${esc(paperCategories(paper).map(categoryLabel).join(' · '))}</span>
         <h3 class="paper-title"><a href="${esc(detailLink(paper))}">${esc(paper.title)}</a></h3>
         <p class="paper-meta">${esc(paperMeta(paper))}</p>
         ${excerpt(paper) ? `<p class="paper-summary">${esc(excerpt(paper))}</p>` : ''}
@@ -461,7 +466,7 @@ function renderDetail() {
   document.title = `${paper.title} · 阅读总结`;
   detail.innerHTML = `
     <header class="paper-detail-header">
-      <div class="detail-topline"><a class="paper-category" href="reading-paper.html?category=${paper.category}">${esc(categoryLabel(paper.category))}</a><div class="detail-entry-actions"><button type="button" id="editEntry" class="entry-edit" ${readOnly ? 'disabled' : ''}>编辑文章信息</button><button type="button" id="deleteEntry" class="entry-delete" ${readOnly ? 'disabled' : ''}>删除论文</button></div></div>
+      <div class="detail-topline"><span class="paper-category">${paperCategories(paper).map(category => `<a href="reading-paper.html?category=${category}">${esc(categoryLabel(category))}</a>`).join(' · ')}</span><div class="detail-entry-actions"><button type="button" id="editEntry" class="entry-edit" ${readOnly ? 'disabled' : ''}>编辑文章信息</button><button type="button" id="deleteEntry" class="entry-delete" ${readOnly ? 'disabled' : ''}>删除论文</button></div></div>
       <h1>${esc(paper.title)}</h1>
       <p class="detail-meta">${esc(paperMeta(paper))}</p>
       <div class="detail-source-row">${sourceLink(paper)}<label class="status-filter">阅读状态<select id="detailStatus" ${readOnly ? 'disabled' : ''}>${statuses.map(item => `<option value="${item.id}" ${paper.status === item.id ? 'selected' : ''}>${item.label}</option>`).join('')}</select></label></div>

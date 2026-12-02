@@ -16,7 +16,7 @@ GitHub 仓库：<https://github.com/Zixuan-Fu/Action>
 
 ## 阅读库
 
-- 内容分为“前沿模型、RL、infra、RSI、Summary”，默认可查看全部文章；待读列表汇总所有类别中尚未阅读的内容。
+- 内容分为“前沿模型、RL、infra、RSI、Summary、continual learning”，默认可查看全部文章；待读列表汇总所有类别中尚未阅读的内容。
 - 在类别内搜索标题、作者、来源、tag 和总结；可以同时选择多个 tag，筛出同时包含这些 tag 的文章。
 - 添加或编辑文章时，可以修改类别、阅读状态、来源、多个 tag 和阅读总结。
 - 在列表、文章编辑框或详情页点击“删除”，确认后移入“最近删除”；可立即撤销，也可以在列表侧栏打开“最近删除”恢复。删除后不参与搜索、分类和标签统计，刷新也不会重新导入；恢复时保留原 ID、分类、阅读状态、总结和图片。删除与恢复只影响当前浏览器的数据。
@@ -37,6 +37,14 @@ Summary 分类收录 65 篇 Agent Summary、Context Compaction / Folding、Agent
 Summary 合集使用 10 种通用标签：`summary`、`sft`、`rl`、`training-free`、`memory`、`coding`、`benchmark`、`survey`、`theory`、`dataset`。优先级显示在作者日期旁；原细分标签和论文简称保留为可搜索关键词。2026-12-02 的两次标签迁移也会更新已经导入的浏览器数据，原始记录独立备份，个人标签保留。方法依据和迁移说明见 [论文标签](docs/paper-tags.md)。
 
 Markdown 使用随网站发布的 Marked 解析器，公式使用本地 KaTeX 和字体；预览和保存后的展示使用同一套渲染，不依赖外部 CDN。原始 HTML 会作为文字显示。
+
+### continual learning 专题
+
+2026-12-02 的持续学习调研收录 1 篇调研导读与 15 篇论文，覆盖经典 CL、预训练模型、LLM／VLM、测试时适应、Agent 记忆与技能、机器人及评测。导读与来源核验清单见 [持续学习调研](docs/continual-learning.md)，数据位于 `assets/continual-papers.js`。条目附少量通用标签、可搜索关键词和 P0/P1/P2 阅读优先级，默认待读。调研导读明确标注 AI 辅助整理；单篇论文的个人阅读笔记留空。
+
+列表与详情页会自动一次性导入。现有 LongMemEval 复用于两个专题，通过附加 `collections` 关联出现于 continual learning，保留原 Summary 分类与笔记，不创建重复论文。所有专题的计数、筛选和搜索都识别这类关联，“全部文章”仍按唯一条目计数。标准初始库新增 15 条，专题可见共 16 条；已删除论文不重新显示。
+
+本次导入使用 `xing-paper-library:continual-20261202` 标记；原始浏览器记录先备份到 `xing-paper-library:continual-20261202:backup`。按标题、别名或规范化 arXiv 链接去重，保留已有状态、笔记、分类、ID 和自定义字段。标记最后写入，失败可安全重试；刷新不重复导入，也不覆盖后续编辑。发布后的各浏览器首次访问时分别导入，个人编辑仍只保存在当前浏览器。
 
 公式可用 `$C_t$`、`$$C_t = (Q, T, S_{t-2}, I_{t-1})$$`，也支持 `\(…\)`、`\[…\]`；代码块和行内代码里的公式符号仍按原文显示。
 
