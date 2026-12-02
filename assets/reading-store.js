@@ -1,6 +1,7 @@
 import { summaryPapers } from './summary-papers.js?v=20261202-simple-tags';
 import { feishuPapers } from './feishu-papers.js?v=20261202-simple-tags';
 import { continualPapers } from './continual-papers.js?v=20261202-personal-agent';
+import { novemberAgentPapers } from './november-agent-papers.js?v=20261202';
 
 export const STORAGE_KEY = 'xing-paper-library';
 export const SUMMARY_IMPORT_KEY = `${STORAGE_KEY}:summary-20261201`;
@@ -9,6 +10,8 @@ export const FEISHU_IMPORT_KEY = `${STORAGE_KEY}:feishu-20261201`;
 export const FEISHU_BACKUP_KEY = `${FEISHU_IMPORT_KEY}:backup`;
 export const CONTINUAL_IMPORT_KEY = `${STORAGE_KEY}:continual-20261202`;
 export const CONTINUAL_BACKUP_KEY = `${CONTINUAL_IMPORT_KEY}:backup`;
+export const NOVEMBER_AGENT_IMPORT_KEY = `${STORAGE_KEY}:november-agents-20261202`;
+export const NOVEMBER_AGENT_BACKUP_KEY = `${NOVEMBER_AGENT_IMPORT_KEY}:backup`;
 export const TAG_MIGRATION_KEY = `${STORAGE_KEY}:tags-20261202`;
 export const TAG_BACKUP_KEY = `${TAG_MIGRATION_KEY}:backup`;
 export const SIMPLE_TAG_MIGRATION_KEY = `${STORAGE_KEY}:simple-tags-20261202`;
@@ -178,6 +181,27 @@ export function mergeContinualPapers(existing) {
   });
 }
 
+export function mergeNovemberAgentPapers(existing) {
+  const curatedByKey = new Map();
+  for (const paper of novemberAgentPapers) {
+    for (const key of paperKeys(paper)) curatedByKey.set(key, paper);
+  }
+  return mergePaperCollection(existing, novemberAgentPapers).map(paper => {
+    const curated = paperKeys(paper).map(key => curatedByKey.get(key)).find(Boolean);
+    if (!curated) return paper;
+    const collections = [...new Set([
+      ...(Array.isArray(paper.collections) ? paper.collections : []),
+      ...paperCategories(curated).filter(category => category !== paper.category),
+    ])];
+    // Reuse existing copies, including deleted records, without replacing personal data.
+    return {
+      ...paper,
+      ...(collections.length ? { collections } : {}),
+      tags: normalizeTags([...normalizeTags(paper.tags), ...curated.tags]),
+    };
+  });
+}
+
 function importPaperCollection(storage, incoming, importKey, backupKey, merge = existing => mergePaperCollection(existing, incoming)) {
   if (storage.getItem(importKey) === 'complete') return;
   const raw = storage.getItem(STORAGE_KEY);
@@ -200,6 +224,11 @@ export function importFeishuPapers(storage) {
 
 export function importContinualPapers(storage) {
   importPaperCollection(storage, continualPapers, CONTINUAL_IMPORT_KEY, CONTINUAL_BACKUP_KEY, mergeContinualPapers);
+}
+
+export function importNovemberAgentPapers(storage) {
+  importPaperCollection(storage, novemberAgentPapers, NOVEMBER_AGENT_IMPORT_KEY,
+    NOVEMBER_AGENT_BACKUP_KEY, mergeNovemberAgentPapers);
 }
 
 export function migratePaperTags(storage) {

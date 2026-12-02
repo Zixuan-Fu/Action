@@ -38,6 +38,12 @@ Summary 合集使用 10 种通用标签：`summary`、`sft`、`rl`、`training-f
 
 Markdown 使用随网站发布的 Marked 解析器，公式使用本地 KaTeX 和字体；预览和保存后的展示使用同一套渲染，不依赖外部 CDN。原始 HTML 会作为文字显示。
 
+### November 2026：Memory、Skills 与 Self-Improving Agents
+
+2026-12-02 补入用户提供的 11 月阅读清单：17 篇论文和 1 篇 Anthropic 官方指南，按主题归入现有六个栏目，相关论文可跨栏查看。“Letting Models Manage Their Own Context: Where We Stand”（arXiv:2611.34147）已包含在清单中，仅建一条记录，归入 Summary 并关联 infra。数据在 `assets/november-agent-papers.js`，逐项来源、分类及方法标签依据见 [入库清单](docs/november-agent-papers.md)。短简介根据官方摘要／原文整理，个人笔记留空，默认待读。
+
+列表和详情页自动执行一次性导入，标记为 `xing-paper-library:november-agents-20261202`，原始记录备份到同名 `:backup`。按来源、题名和别名去重，复用已有记录并补充栏目关联及少量通用标签，保留个人分类、ID、状态、笔记、附件引用、简介和删除状态。标准初始库新增 18 条，合计 101 条；刷新不重复导入。
+
 ### continual learning 专题
 
 Personal Agent 主题核验：15 篇论文中 3 篇明确涉及，标记 `personal-agent`；另有 2 篇通用记忆／技能研究标记 `personal-agent-related`。1 篇调研导读不计入论文数。依据、统计口径与浏览器标签升级说明见 [Personal Agent 标签](docs/personal-agent-tags.md)。

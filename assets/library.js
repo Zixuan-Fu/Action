@@ -3,7 +3,8 @@ import {
   normalizeTags, normalizePapers, loadPapers, savePapers, filterPapers, collectTags, sourceInfo,
   importSummaryPapers, importFeishuPapers, migratePaperTags, simplifyPaperTags,
   importContinualPapers, migratePersonalAgentTags, paperCategories, isPaperDeleted, trashPaper, restorePaper,
-} from './reading-store.js?v=20261202-personal-agent';
+  importNovemberAgentPapers,
+} from './reading-store.js?v=20261202-november-agents';
 import { escapeHtml as esc, renderNotes } from './reading-markdown.js?v=20261202-math-spaces';
 import { saveImage, hydrateNoteImages } from './reading-images.js?v=20261202-media';
 
@@ -36,6 +37,7 @@ try {
   simplifyPaperTags(localStorage);
   importContinualPapers(localStorage);
   migratePersonalAgentTags(localStorage);
+  importNovemberAgentPapers(localStorage);
   papers = loadPapers(localStorage);
 } catch {
   papers = normalizePapers(defaultPapers);
